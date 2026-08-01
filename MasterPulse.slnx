@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MasterPulse.Domain/MasterPulse.Domain.csproj" />
+  <Project Path="MasterPulse.Application/MasterPulse.Application.csproj" />
+  <Project Path="MasterPulse.Infrastructure/MasterPulse.Infrastructure.csproj" />
+  <Project Path="MasterPulse.Tests/MasterPulse.Tests.csproj" />
+</Solution>

@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+TestResults/
+*.user
+*.suo
+appsettings.*.json
+credentials*.json
+*.db
+*.db-shm
+*.db-wal
