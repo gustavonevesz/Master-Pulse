@@ -58,9 +58,10 @@ Concluído:
 2. importação do Excel;
 3. hash SHA-256 e deduplicação;
 4. Entity Framework Core, SQLite e migration;
-5. validação ponta a ponta do Excel até o banco.
+5. validação ponta a ponta do Excel até o banco;
+6. indicadores e `DashboardSnapshot`, incluindo evolução mensal e comentários publicados recentes.
 
-Próxima etapa: indicadores e `DashboardSnapshot`.
+Próxima etapa: identidade visual e Gerador do Master Health Play Offline.
 
 Consulte o [roadmap completo](docs/ROADMAP.md), a [arquitetura](docs/ARCHITECTURE.md), as [decisões](docs/decisions/) e a [política de documentação](docs/DOCUMENTATION.md).
 

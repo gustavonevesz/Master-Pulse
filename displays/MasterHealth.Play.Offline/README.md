@@ -124,4 +124,4 @@ O pacote deverá iniciar corretamente, repetir sem interrupções, permanecer le
 
 ## Estado atual
 
-Estrutura documentada. A implementação começará depois dos indicadores.
+Indicadores e `DashboardSnapshot` concluídos. A próxima etapa é criar a identidade visual e o Gerador Offline.

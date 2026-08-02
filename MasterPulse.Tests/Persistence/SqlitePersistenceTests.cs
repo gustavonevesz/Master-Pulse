@@ -21,8 +21,12 @@ public sealed class SqlitePersistenceTests
         var hashes = await repository.GetExistingSourceHashesAsync(
             [response.SourceHash, "B".PadLeft(64, 'B')], CancellationToken.None);
 
+        var storedResponses = await repository.GetAllAsync(CancellationToken.None);
+
         Assert.Contains(response.SourceHash, hashes);
         Assert.Single(hashes);
+        Assert.Single(storedResponses);
+        Assert.Equal(response.Id, storedResponses.Single().Id);
         Assert.Equal(1, await database.Context.SurveyResponses.CountAsync());
     }
 

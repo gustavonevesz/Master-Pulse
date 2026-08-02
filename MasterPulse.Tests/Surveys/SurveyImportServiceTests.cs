@@ -139,6 +139,10 @@ public sealed class SurveyImportServiceTests
     {
         public List<SurveyResponse> Responses { get; } = initial?.ToList() ?? [];
 
+        public Task<IReadOnlyCollection<SurveyResponse>> GetAllAsync(
+            CancellationToken cancellationToken) =>
+            Task.FromResult<IReadOnlyCollection<SurveyResponse>>(Responses);
+
         public Task<IReadOnlySet<string>> GetExistingSourceHashesAsync(
             IReadOnlyCollection<string> sourceHashes,
             CancellationToken cancellationToken)

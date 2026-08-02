@@ -6,10 +6,10 @@
 2. Importação: Excel, SHA-256 e deduplicação.
 3. Persistência: Entity Framework Core, SQLite e migration inicial.
 4. Validação ponta a ponta: Excel até SQLite e reimportação idempotente.
+5. Indicadores e `DashboardSnapshot`: médias, percentual de notas altas, volume mensal, evolução e comentários recentes.
 
 ## Próximas etapas
 
-5. Indicadores e `DashboardSnapshot`.
 6. Identidade visual e Gerador do Master Health Play Offline.
 7. Atualizador USB: preparação, reconhecimento, gravação temporária, verificação SHA-256 e recuperação de falhas.
 8. Inventário e teste das televisões reais: USB, sistema de arquivos, codec, repetição, início automático e HDMI-CEC.

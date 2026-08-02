@@ -6,6 +6,12 @@ namespace MasterPulse.Infrastructure.Persistence;
 
 public sealed class EfSurveyResponseRepository(MasterPulseDbContext dbContext) : ISurveyResponseRepository
 {
+    public async Task<IReadOnlyCollection<SurveyResponse>> GetAllAsync(
+        CancellationToken cancellationToken) =>
+        await dbContext.SurveyResponses
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+
     public async Task<IReadOnlySet<string>> GetExistingSourceHashesAsync(
         IReadOnlyCollection<string> sourceHashes,
         CancellationToken cancellationToken)

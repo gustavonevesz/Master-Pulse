@@ -51,3 +51,9 @@ Gerador Offline → pacote versionado → Atualizador USB → pendrive preparado
 ```
 
 Não haverá execução automática de programa pelo pendrive. O Atualizador USB fica instalado e em execução no computador, usando os eventos do Windows para perceber a inserção. A TV não executa C# nem o atualizador.
+
+## Indicadores e snapshot
+
+`DashboardSnapshotService` lê as respostas persistidas e delega os cálculos ao `DashboardSnapshotCalculator`, que não depende de banco ou interface visual. O snapshot contém total de respostas, médias de enfermagem e atendimento médico, percentual de notas altas, quantidade no mês, seis meses de evolução, comentários recentes publicados e horário da geração.
+
+As médias usam todas as respostas válidas, inclusive notas baixas e respostas sem comentário. Uma avaliação conta como nota alta somente quando as duas notas estão entre o mínimo configurado — inicialmente 8 — e 10. A evolução usa a média das duas notas de cada resposta e apresenta meses sem respostas como ausência de valor, não como nota zero.
