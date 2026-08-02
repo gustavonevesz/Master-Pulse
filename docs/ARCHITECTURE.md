@@ -24,7 +24,7 @@ Play Offline ou Play Player
 - `MasterPulse.Application`: casos de uso, classificação, hash e importação.
 - `MasterPulse.Infrastructure`: fontes externas, Excel, EF Core e SQLite.
 - `MasterPulse.Tests`: testes unitários, persistência e integração.
-- `MasterHealth.Play.Offline.Generator`: geração do pacote de mídia autorizado.
+- `MasterHealth.Play.Offline.Generator`: renderer SkiaSharp que transforma o `DashboardSnapshot` em JPEGs Full HD, fallback e manifesto SHA-256.
 - `MasterHealth.Play.Offline.Updater`: aplicativo Windows para reconhecer, atualizar e verificar o pendrive.
 - `MasterHealth.Play.Player`: player conectado por HDMI.
 
@@ -57,3 +57,19 @@ Não haverá execução automática de programa pelo pendrive. O Atualizador USB
 `DashboardSnapshotService` lê as respostas persistidas e delega os cálculos ao `DashboardSnapshotCalculator`, que não depende de banco ou interface visual. O snapshot contém total de respostas, médias de enfermagem e atendimento médico, percentual de notas altas, quantidade no mês, seis meses de evolução, comentários recentes publicados e horário da geração.
 
 As médias usam todas as respostas válidas, inclusive notas baixas e respostas sem comentário. Uma avaliação conta como nota alta somente quando as duas notas estão entre o mínimo configurado — inicialmente 8 — e 10. A evolução usa a média das duas notas de cada resposta e apresenta meses sem respostas como ausência de valor, não como nota zero.
+
+## Geração Offline
+
+```text
+DashboardSnapshot JSON
+        ↓
+OfflinePackageGenerator
+        ↓
+FullHdSlideRenderer + logo oficial
+        ↓
+3 JPEGs 1920 × 1080 + fallback.jpg
+        ↓
+manifest.json com versão, duração, tamanho e SHA-256
+```
+
+O renderer usa SkiaSharp e não depende de navegador ou rede. O manifesto não recebe o conteúdo dos comentários nem identificadores de respostas. A primeira saída usa JPEG porque o codec de vídeo ainda depende dos testes nas televisões reais.

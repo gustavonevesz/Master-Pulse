@@ -10,7 +10,7 @@
 
 ## Em andamento
 
-6. Identidade visual e Gerador do Master Health Play Offline: logo oficial recebida; padrão visual e geração do pacote ainda em implementação.
+6. Identidade visual e Gerador do Master Health Play Offline: gerador JPEG Full HD, manifesto SHA-256 e prévias concluídos; aguardando aprovação visual.
 
 ## Próximas etapas
 

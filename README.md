@@ -61,7 +61,7 @@ Concluído:
 5. validação ponta a ponta do Excel até o banco;
 6. indicadores e `DashboardSnapshot`, incluindo evolução mensal e comentários publicados recentes.
 
-Em andamento: identidade visual e Gerador do Master Health Play Offline. A logo oficial já foi incorporada ao projeto.
+Em andamento: identidade visual e Gerador do Master Health Play Offline implementados; aguardando aprovação das prévias Full HD antes do Atualizador USB.
 
 Consulte o [roadmap completo](docs/ROADMAP.md), a [arquitetura](docs/ARCHITECTURE.md), as [decisões](docs/decisions/) e a [política de documentação](docs/DOCUMENTATION.md).
 
@@ -75,7 +75,7 @@ Consulte o [roadmap completo](docs/ROADMAP.md), a [arquitetura](docs/ARCHITECTUR
 
 ## Tecnologias
 
-C#, .NET 10, Entity Framework Core, SQLite, ClosedXML e xUnit. As etapas conectadas utilizarão ASP.NET Core, SignalR, HTML, CSS e JavaScript.
+C#, .NET 10, Entity Framework Core, SQLite, ClosedXML, SkiaSharp e xUnit. As etapas conectadas utilizarão ASP.NET Core, SignalR, HTML, CSS e JavaScript.
 
 ## Executar os testes
 

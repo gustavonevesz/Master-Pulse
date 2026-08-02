@@ -14,15 +14,17 @@ Planilha → Master Pulse → Indicadores → Gerador Offline
                          Atualizador USB → Pendrive → TV
 ```
 
-## Componentes planejados
+## Componentes
 
-- **Gerador Offline:** transforma os indicadores autorizados em vídeo, imagem de contingência e manifesto.
-- **Atualizador USB:** aplicativo Windows que detecta um pendrive preparado, mostra seu estado e executa a atualização com validação.
-- **Perfil de TV:** configuração documentada para cada modelo testado, incluindo formato do pendrive, codec, resolução, repetição e forma de iniciar a reprodução.
+- **Gerador Offline:** aplicativo C# que transforma um `DashboardSnapshot` autorizado em telas JPEG Full HD, imagem de contingência e manifesto verificado.
+- **Atualizador USB:** aplicativo Windows planejado para detectar um pendrive preparado, mostrar seu estado e executar a atualização com validação.
+- **Perfil de TV:** configuração a documentar para cada modelo testado, incluindo formato do pendrive, codec, resolução, repetição e forma de iniciar a reprodução.
 
 ## Identidade visual
 
 A logo oficial está em `assets/brand/master-health-logo.png`. O primeiro layout utilizará a versão clara sobre fundo escuro, preservando transparência e proporção. Como o arquivo recebido possui 200 × 200 pixels, a marca será mantida próxima do tamanho original no Full HD para evitar perda de definição.
+
+O padrão inicial usa fundo azul-petróleo muito escuro, superfícies em petróleo, textos brancos, textos secundários azul-acinzentados e realce turquesa. As telas preservam margens amplas, alto contraste, números grandes e no máximo dois comentários por vez para leitura à distância.
 
 ## Conteúdo previsto
 
@@ -33,16 +35,34 @@ A logo oficial está em `assets/brand/master-health-logo.png`. O primeiro layout
 - comentários positivos aprovados automaticamente;
 - identidade visual e data da geração.
 
-## Saída planejada
+## Saída atual
 
 ```text
 output/
-├── master-health-play.mp4
+├── slide-01-overview.jpg
+├── slide-02-trend.jpg
+├── slide-03-comments.jpg
 ├── fallback.jpg
 └── manifest.json
 ```
 
-O codec e o perfil final serão definidos após os testes nas televisões reais.
+Todas as imagens são geradas em 1920 × 1080. O manifesto registra versão, dimensões, tamanho, finalidade, duração sugerida de 12 segundos e SHA-256 de cada arquivo. O MP4 será acrescentado somente depois dos testes reais definirem codec e perfil compatíveis.
+
+## Executar o gerador
+
+```sh
+dotnet run --project displays/MasterHealth.Play.Offline/src/MasterHealth.Play.Offline.Generator -- \
+  --snapshot displays/MasterHealth.Play.Offline/examples/demo-snapshot.json \
+  --output displays/MasterHealth.Play.Offline/output/demo
+```
+
+O exemplo contém somente números e comentários fictícios. As imagens de revisão ficam em `examples/preview/`.
+
+## Executar os testes do Offline
+
+```sh
+dotnet test displays/MasterHealth.Play.Offline/tests/MasterHealth.Play.Offline.Generator.Tests
+```
 
 ## Atualização
 
@@ -106,7 +126,9 @@ Codec, resolução, tamanho máximo de arquivo e modo de repetição também ser
 - sem Google Sheets direto na TV;
 - sem SignalR ou diagnóstico remoto;
 - início automático e comportamento de repetição dependentes do modelo da televisão;
-- risco de falha se o dispositivo for retirado durante uma gravação.
+- risco de falha se o dispositivo for retirado durante uma gravação;
+- sequência e duração dos JPEGs dependentes do recurso de apresentação da TV;
+- MP4 pendente de validação do codec nos aparelhos reais.
 
 ## Privacidade
 
@@ -128,4 +150,4 @@ O pacote deverá iniciar corretamente, repetir sem interrupções, permanecer le
 
 ## Estado atual
 
-Indicadores e `DashboardSnapshot` concluídos. A etapa visual foi iniciada com a incorporação da logo oficial; o padrão Full HD e o Gerador Offline são os próximos itens desta etapa.
+Padrão Full HD e Gerador Offline implementados, com oito testes automatizados e pacote demonstrativo validado. A etapa aguarda aprovação visual das três prévias em `examples/preview/` antes de avançar para o Atualizador USB.
