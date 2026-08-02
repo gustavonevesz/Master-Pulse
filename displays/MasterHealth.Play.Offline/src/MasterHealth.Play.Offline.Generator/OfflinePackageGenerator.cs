@@ -37,11 +37,9 @@ public sealed class OfflinePackageGenerator : IDisposable
             "overview",
             _options.OverviewDurationSeconds,
             canvas => _renderer.DrawOverview(canvas, snapshot));
-        await RenderAsync(
-            "slide-02-trend.jpg",
-            "trend",
-            _options.TrendDurationSeconds,
-            canvas => _renderer.DrawTrend(canvas, snapshot));
+        var obsoleteTrendPath = Path.Combine(outputDirectory, "slide-02-trend.jpg");
+        if (File.Exists(obsoleteTrendPath))
+            File.Delete(obsoleteTrendPath);
 
         var commentPages = snapshot.LatestComments
             .Chunk(4)

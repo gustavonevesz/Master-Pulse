@@ -67,11 +67,11 @@ OfflinePackageGenerator
         ↓
 FullHdSlideRenderer + logo oficial
         ↓
-3 JPEGs 1920 × 1080 + fallback.jpg
+overview + páginas de depoimentos em 1920 × 1080 + fallback.jpg
         ↓
 manifest.json com versão, duração, tamanho e SHA-256
 ```
 
-O renderer usa SkiaSharp e não depende de navegador ou rede. O manifesto não recebe o conteúdo dos comentários nem identificadores de respostas. A primeira saída usa JPEG porque o codec de vídeo ainda depende dos testes nas televisões reais.
+A sequência Offline não exibe a evolução mensal; esse cálculo permanece no snapshot para análise interna e produtos futuros. O renderer usa SkiaSharp e não depende de navegador ou rede. O manifesto não recebe o conteúdo dos comentários nem identificadores de respostas. A primeira saída usa JPEG porque o codec de vídeo ainda depende dos testes nas televisões reais.
 
 O DTO visual dos comentários inclui texto, data, nome consentido da paciente, nome do profissional e as duas notas, mas nunca CPF ou outro número de documento. O snapshot fornece por padrão os 12 depoimentos publicados mais recentes. A prévia animada mantém uma janela de quatro cartões e desloca o trilho uma posição por vez, sem repetição antes do reinício. O gerador ainda cria páginas JPEG de quatro cartões como contingência estática; o movimento no pendrive será codificado em MP4 após a validação de codec nas TVs reais.

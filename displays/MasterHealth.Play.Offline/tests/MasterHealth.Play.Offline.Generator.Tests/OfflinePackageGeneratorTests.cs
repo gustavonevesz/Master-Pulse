@@ -14,6 +14,7 @@ public sealed class OfflinePackageGeneratorTests
         var output = CreateTemporaryDirectory();
         try
         {
+            await File.WriteAllTextAsync(Path.Combine(output, "slide-02-trend.jpg"), "legacy");
             using var generator = new OfflinePackageGenerator(LogoPath());
 
             var manifest = await generator.GenerateAsync(CreateSnapshot(), output);
@@ -22,7 +23,7 @@ public sealed class OfflinePackageGeneratorTests
             Assert.Equal("20260801165000", manifest.Version);
             Assert.Equal(1920, manifest.Width);
             Assert.Equal(1080, manifest.Height);
-            Assert.Equal(5, manifest.Files.Count);
+            Assert.Equal(4, manifest.Files.Count);
             Assert.Equal(2, manifest.Files.Count(file => file.Purpose == "comments"));
             Assert.True(File.Exists(Path.Combine(output, "manifest.json")));
 
@@ -44,7 +45,8 @@ public sealed class OfflinePackageGeneratorTests
             Assert.Equal(overview.Sha256, fallback.Sha256);
             Assert.Equal(0, fallback.DurationSeconds);
             Assert.Equal(10, overview.DurationSeconds);
-            Assert.Equal(12, manifest.Files.Single(file => file.Purpose == "trend").DurationSeconds);
+            Assert.DoesNotContain(manifest.Files, file => file.Purpose == "trend");
+            Assert.False(File.Exists(Path.Combine(output, "slide-02-trend.jpg")));
             Assert.All(
                 manifest.Files.Where(file => file.Purpose == "comments"),
                 file => Assert.Equal(30, file.DurationSeconds));

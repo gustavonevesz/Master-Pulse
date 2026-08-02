@@ -2,7 +2,7 @@
 
 ## Estado
 
-Aceita em 1 de agosto de 2026.
+Aceita em 1 de agosto de 2026. A tela de evolução foi posteriormente removida pela decisão 0010.
 
 ## Contexto
 

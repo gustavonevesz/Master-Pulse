@@ -37,7 +37,6 @@ O carrossel mantém quatro cartões visíveis e avança um depoimento por vez: o
 - total de avaliações;
 - médias de enfermagem e atendimento médico;
 - percentual de notas altas;
-- evolução da satisfação;
 - comentários positivos aprovados automaticamente;
 - notas de enfermagem e atendimento médico em cada depoimento;
 - nome do profissional responsável;
@@ -49,7 +48,6 @@ O carrossel mantém quatro cartões visíveis e avança um depoimento por vez: o
 ```text
 output/
 ├── slide-01-overview.jpg
-├── slide-02-trend.jpg
 ├── slide-03-comments-01.jpg
 ├── slide-03-comments-02.jpg
 ├── ... uma tela para cada grupo de quatro depoimentos
@@ -57,7 +55,7 @@ output/
 └── manifest.json
 ```
 
-Todas as imagens são geradas em 1920 × 1080. O manifesto registra versão, dimensões, tamanho, finalidade, duração e SHA-256 de cada arquivo. O padrão dos JPEGs de contingência permanece em 10 segundos para indicadores, 12 para evolução e 30 para cada grupo de quatro depoimentos. O movimento contínuo validado no navegador será produzido em MP4 somente depois dos testes reais definirem codec e perfil compatíveis.
+Todas as imagens são geradas em 1920 × 1080. O manifesto registra versão, dimensões, tamanho, finalidade, duração e SHA-256 de cada arquivo. O padrão dos JPEGs de contingência permanece em 10 segundos para indicadores e 30 segundos para cada grupo de quatro depoimentos. O movimento contínuo validado no navegador será produzido em MP4 somente depois dos testes reais definirem codec e perfil compatíveis.
 
 ## Executar o gerador
 
@@ -167,4 +165,4 @@ O pacote deverá iniciar corretamente, repetir sem interrupções, permanecer le
 
 ## Estado atual
 
-Padrão Full HD e Gerador Offline concluídos. A prévia mantém quatro cartões verticais e move um cartão por vez, com paciente, profissional, notas destacadas e comentários ampliados. Os JPEGs permanecem como contingência estática; a animação final do pendrive dependerá do MP4 compatível com as TVs reais. A próxima etapa é aprovar esta revisão visual e implementar o Atualizador USB.
+Padrão Full HD e Gerador Offline concluídos. A sequência exibe indicadores gerais e depois o carrossel; a tela de evolução foi removida. A prévia mantém quatro cartões verticais e move um cartão por vez, com paciente, profissional, notas destacadas e comentários ampliados. Os JPEGs permanecem como contingência estática; a animação final do pendrive dependerá do MP4 compatível com as TVs reais. A próxima etapa é aprovar esta revisão visual e implementar o Atualizador USB.

@@ -63,67 +63,6 @@ public sealed class FullHdSlideRenderer : IDisposable
         DrawText(canvas, $"{snapshot.ResponsesThisMonth:N0} novas avaliações neste mês", 90, 915, 30, Secondary);
     }
 
-    public void DrawTrend(SKCanvas canvas, DashboardSnapshot snapshot)
-    {
-        DrawHeader(canvas, "Evolução da satisfação", "Média combinada de enfermagem e atendimento médico");
-        var chart = new SKRect(140, 325, 1780, 860);
-        using var gridPaint = Paint(AccentMuted, 2);
-        using var linePaint = Paint(Accent, 8, SKPaintStyle.Stroke);
-        linePaint.StrokeCap = SKStrokeCap.Round;
-        linePaint.StrokeJoin = SKStrokeJoin.Round;
-
-        for (var score = 0; score <= 10; score += 2)
-        {
-            var y = chart.Bottom - score / 10f * chart.Height;
-            canvas.DrawLine(chart.Left, y, chart.Right, y, gridPaint);
-            DrawText(canvas, score.ToString(Portuguese), chart.Left - 65, y + 10, 24, Secondary);
-        }
-
-        var points = snapshot.SatisfactionTrend;
-        if (points.Count == 0 || points.All(point => point.AverageScore is null))
-        {
-            DrawCenteredText(canvas, "Ainda não há dados suficientes para a evolução.", chart.MidX, chart.MidY, 38, Secondary);
-            return;
-        }
-
-        var step = points.Count == 1 ? 0f : chart.Width / (points.Count - 1);
-        using var pathBuilder = new SKPathBuilder();
-        var started = false;
-        for (var index = 0; index < points.Count; index++)
-        {
-            var point = points[index];
-            var x = points.Count == 1 ? chart.MidX : chart.Left + step * index;
-            DrawCenteredText(canvas, point.Month.ToString("MMM", Portuguese).TrimEnd('.').ToUpper(Portuguese), x, chart.Bottom + 64, 25, Secondary);
-            if (point.AverageScore is null)
-                continue;
-
-            var y = chart.Bottom - (float)(point.AverageScore.Value / 10m) * chart.Height;
-            if (!started)
-            {
-                pathBuilder.MoveTo(x, y);
-                started = true;
-            }
-            else
-            {
-                pathBuilder.LineTo(x, y);
-            }
-        }
-
-        using var path = pathBuilder.Detach();
-        canvas.DrawPath(path, linePaint);
-        for (var index = 0; index < points.Count; index++)
-        {
-            var point = points[index];
-            if (point.AverageScore is null)
-                continue;
-            var x = points.Count == 1 ? chart.MidX : chart.Left + step * index;
-            var y = chart.Bottom - (float)(point.AverageScore.Value / 10m) * chart.Height;
-            using var dotPaint = Paint(Primary, 1);
-            canvas.DrawCircle(x, y, 13, dotPaint);
-            DrawCenteredText(canvas, FormatScore(point.AverageScore.Value), x, y - 38, 27, Primary, bold: true);
-        }
-    }
-
     public void DrawComments(
         SKCanvas canvas,
         IReadOnlyList<PublishedCommentDto> comments,

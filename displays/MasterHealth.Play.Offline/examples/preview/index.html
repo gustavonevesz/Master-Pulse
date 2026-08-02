@@ -72,7 +72,6 @@
   <main>
     <div id="stage">
       <section class="screen active"><img class="static-slide" src="slide-01-overview.jpg" alt="Indicadores gerais"></section>
-      <section class="screen"><img class="static-slide" src="slide-02-trend.jpg" alt="Evolução da satisfação"></section>
       <section class="screen" id="testimonials" aria-label="Carrossel de depoimentos">
         <div class="accent-bar"></div>
         <div class="header-copy"></div>
@@ -85,12 +84,12 @@
   </main>
   <nav aria-label="Controles da prévia">
     <button id="previous" type="button">Anterior</button>
-    <button id="status" type="button" disabled>1 / 3</button>
+    <button id="status" type="button" disabled>1 / 2</button>
     <button id="next" type="button">Próxima</button>
     <button id="fullscreen" type="button">Tela cheia</button>
   </nav>
   <script>
-    const screenDurations = [10000, 12000, 78000];
+    const screenDurations = [10000, 78000];
     const cardInterval = 6500;
     const screens = [...document.querySelectorAll(".screen")];
     const track = document.querySelector("#track");
@@ -151,7 +150,7 @@
       currentScreen = (index + screens.length) % screens.length;
       screens.forEach((screen, position) => screen.classList.toggle("active", position === currentScreen));
       screenStatus.textContent = `${currentScreen + 1} / ${screens.length}`;
-      if (currentScreen === 2) {
+      if (currentScreen === 1) {
         resetCarousel();
         carouselTimer = setInterval(advanceCard, cardInterval);
       }

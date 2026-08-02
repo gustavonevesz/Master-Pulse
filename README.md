@@ -65,7 +65,7 @@ Concluído:
 5. validação ponta a ponta do Excel até o banco;
 6. indicadores e `DashboardSnapshot`, incluindo evolução mensal e comentários publicados recentes.
 
-Concluídos: identidade visual e Gerador do Master Health Play Offline. A revisão atual apresenta carrossel contínuo, com quatro cartões visíveis e avanço de um depoimento por vez.
+Concluídos: identidade visual e Gerador do Master Health Play Offline. A sequência pública atual contém indicadores gerais e carrossel contínuo, com quatro cartões visíveis e avanço de um depoimento por vez; a evolução mensal permanece somente nos cálculos internos.
 
 Próxima etapa: aprovar o movimento do carrossel e então implementar o Atualizador USB; o MP4 será validado nos modelos reais de televisão.
 
