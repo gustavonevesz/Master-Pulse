@@ -147,12 +147,12 @@ public sealed class FullHdSlideRenderer : IDisposable
 
         DrawScoreBadge(
             canvas,
-            new SKRect(rect.Left + 28, rect.Top + 34, rect.Left + 194, rect.Top + 120),
+            new SKRect(rect.Left + 28, rect.Top + 42, rect.Left + 194, rect.Top + 128),
             "ENFERMAGEM",
             comment.NursingScore);
         DrawScoreBadge(
             canvas,
-            new SKRect(rect.Left + 206, rect.Top + 34, rect.Right - 28, rect.Top + 120),
+            new SKRect(rect.Left + 206, rect.Top + 42, rect.Right - 28, rect.Top + 128),
             "MÉDICO",
             comment.MedicalScore);
 
@@ -165,7 +165,7 @@ public sealed class FullHdSlideRenderer : IDisposable
         DrawWrappedTextVerticallyCentered(
             canvas,
             comment.Text,
-            new SKRect(rect.Left + 38, rect.Top + 154, rect.Right - 38, rect.Bottom - 185),
+            new SKRect(rect.Left + 38, rect.Top + 162, rect.Right - 38, rect.Bottom - 205),
             commentSize,
             21,
             1.28f,
@@ -173,26 +173,26 @@ public sealed class FullHdSlideRenderer : IDisposable
             10);
 
         using var separator = Paint(AccentMuted, 2);
-        canvas.DrawLine(rect.Left + 28, rect.Bottom - 166, rect.Right - 28, rect.Bottom - 166, separator);
+        canvas.DrawLine(rect.Left + 28, rect.Bottom - 186, rect.Right - 28, rect.Bottom - 186, separator);
 
-        DrawText(canvas, "PACIENTE", rect.Left + 38, rect.Bottom - 134, 12, Secondary, bold: true);
+        DrawText(canvas, "PACIENTE", rect.Left + 38, rect.Bottom - 152, 15, Secondary);
         DrawSingleLineFittedText(
             canvas,
             comment.PatientDisplayName,
             rect.Left + 38,
-            rect.Bottom - 103,
+            rect.Bottom - 116,
             rect.Width - 76,
             26,
             18,
             Primary,
             bold: true);
 
-        DrawText(canvas, "PROFISSIONAL", rect.Left + 38, rect.Bottom - 66, 12, Secondary, bold: true);
+        DrawText(canvas, "PROFISSIONAL", rect.Left + 38, rect.Bottom - 78, 15, Secondary);
         DrawSingleLineFittedText(
             canvas,
             comment.ProfessionalName,
             rect.Left + 38,
-            rect.Bottom - 34,
+            rect.Bottom - 42,
             rect.Width - 76,
             26,
             18,
@@ -210,7 +210,7 @@ public sealed class FullHdSlideRenderer : IDisposable
         using var border = Paint(AccentMuted, 2, SKPaintStyle.Stroke);
         canvas.DrawRoundRect(rect, 18, 18, background);
         canvas.DrawRoundRect(rect, 18, 18, border);
-        DrawCenteredText(canvas, label, rect.MidX, rect.Top + 25, 12, Secondary, bold: true);
+        DrawCenteredText(canvas, label, rect.MidX, rect.Top + 25, 15, Secondary);
         DrawCenteredText(canvas, score.ToString(Portuguese), rect.MidX, rect.Top + 66, 36, Primary, bold: true);
     }
 

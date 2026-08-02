@@ -16,7 +16,7 @@ Comentários curtos ocupavam apenas o início do cartão, enquanto paciente e pr
 - calcular as quebras de linha antes de posicionar o texto;
 - reduzir gradualmente a fonte de comentários longos, respeitando um tamanho mínimo legível;
 - separar a identificação por uma linha discreta;
-- mostrar rótulos próprios para paciente e profissional, com nomes ampliados em linhas distintas;
+- mostrar rótulos maiores em peso normal para notas, paciente e profissional, mantendo os nomes ampliados em linhas distintas;
 - preservar os quatro cartões e o movimento contínuo definido anteriormente.
 
 ## Consequências
