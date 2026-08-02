@@ -49,6 +49,7 @@ public sealed class SurveyImportService(
                 RespondedAt = candidate.Response.RespondedAt,
                 NurseName = candidate.Response.NurseName,
                 ProfessionalName = candidate.Response.ProfessionalName,
+                PatientDisplayName = mayPersistComment ? CleanDisplayName(candidate.Response.PatientName) : null,
                 NursingScore = candidate.Response.NursingScore,
                 MedicalScore = candidate.Response.MedicalScore,
                 OriginalComment = mayPersistComment ? CleanDisplayText(candidate.Response.Comment) : null,
@@ -66,6 +67,12 @@ public sealed class SurveyImportService(
             await repository.AddRangeAsync(imported, cancellationToken);
 
         return new SurveyImportResult(rawResponses.Count, imported.Count, duplicates, decisions);
+    }
+
+    private static string? CleanDisplayName(string? name)
+    {
+        var cleaned = CleanDisplayText(name);
+        return cleaned is { Length: > 200 } ? cleaned[..200].TrimEnd() : cleaned;
     }
 
     private static string? CleanDisplayText(string? comment)

@@ -7,7 +7,7 @@ namespace MasterPulse.Tests.Persistence;
 public sealed class DatabaseMigrationTests
 {
     [Fact]
-    public async Task InitialMigration_CreatesDatabaseAndRecordsHistory()
+    public async Task Migrations_CreateDatabaseAndRecordHistory()
     {
         await using var connection = new SqliteConnection("Data Source=:memory:");
         await connection.OpenAsync();
@@ -24,6 +24,6 @@ public sealed class DatabaseMigrationTests
         await using var command = connection.CreateCommand();
         command.CommandText = "SELECT COUNT(*) FROM __EFMigrationsHistory;";
         var migrationCount = Convert.ToInt32(await command.ExecuteScalarAsync());
-        Assert.Equal(1, migrationCount);
+        Assert.Equal(2, migrationCount);
     }
 }

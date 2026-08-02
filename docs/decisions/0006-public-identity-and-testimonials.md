@@ -2,20 +2,20 @@
 
 ## Estado
 
-Aceita em 1 de agosto de 2026.
+Aceita em 1 de agosto de 2026. A regra sobre o nome da paciente foi posteriormente substituída pela decisão 0008.
 
 ## Contexto
 
 A empresa não deve apresentar ao público vários nomes de pequenos sistemas. “Master Pulse” é útil como identificação técnica do módulo, mas não precisa aparecer nas televisões. O nome da planilha original ainda será confirmado e poderá mudar.
 
-Também haverá mais comentários do que cabem em uma tela. Os depoimentos precisam receber mais tempo de leitura e podem mostrar as notas da pesquisa, sem quebrar a regra de anonimização dos pacientes.
+Também haverá mais comentários do que cabem em uma tela. Os depoimentos precisam receber mais tempo de leitura e podem mostrar as notas da pesquisa, seguindo a regra vigente de identificação consentida das pacientes.
 
 ## Decisão
 
 - as telas públicas mostrarão somente a marca **Master Health** e títulos descritivos;
 - `Master Pulse` permanece como nome técnico interno provisório do módulo e do repositório;
 - o nome da planilha será configuração da fonte de dados e não definirá nomes no código;
-- o nome do paciente não será armazenado nem exibido;
+- o nome consentido da paciente poderá ser armazenado e exibido conforme a decisão 0008;
 - o nome do profissional responsável poderá ser exibido no cartão;
 - cada depoimento poderá mostrar as notas de enfermagem e atendimento médico, sempre provenientes de uma resposta publicada;
 - o gerador dividirá os comentários recentes em páginas de até quatro cartões verticais alinhados lado a lado;

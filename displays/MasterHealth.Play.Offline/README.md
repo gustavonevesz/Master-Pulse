@@ -28,7 +28,7 @@ O padrão inicial usa fundo azul-petróleo muito escuro, superfícies em petról
 
 Os depoimentos aparecem em até quatro cartões verticais, altos e estreitos, alinhados lado a lado em uma única fileira. Quantidades menores são centralizadas.
 
-Cada cartão prioriza a leitura à distância: o comentário usa tipografia maior e adaptativa, as notas aparecem em dois blocos minimalistas com cantos arredondados e o rodapé identifica o profissional responsável. A autoria do paciente permanece anônima como **Paciente Master Health**.
+Cada cartão prioriza a leitura à distância: o comentário usa tipografia maior e adaptativa, as notas aparecem em dois blocos minimalistas com cantos arredondados e o rodapé identifica o profissional responsável. O rodapé mostra o nome consentido da paciente e o profissional responsável; quando o nome estiver ausente, usa **Paciente Master Health**.
 
 O carrossel usa por padrão os 12 depoimentos publicados mais recentes, divididos em até três grupos. Cada grupo é diferente do anterior e nenhum depoimento se repete antes de todos os disponíveis aparecerem; depois disso, o ciclo recomeça.
 
@@ -40,7 +40,8 @@ O carrossel usa por padrão os 12 depoimentos publicados mais recentes, dividido
 - evolução da satisfação;
 - comentários positivos aprovados automaticamente;
 - notas de enfermagem e atendimento médico em cada depoimento;
-- nome do profissional responsável, sem nome do paciente;
+- nome do profissional responsável;
+- nome consentido da paciente nos depoimentos publicados;
 - identidade visual e data da geração.
 
 ## Saída atual
@@ -148,7 +149,7 @@ Codec, resolução, tamanho máximo de arquivo e modo de repetição também ser
 
 ## Privacidade
 
-O pacote não conterá planilha, banco, nome do paciente ou CPF. Somente comentários classificados como `Published` poderão aparecer. Cada cartão será anônimo como **Paciente Master Health** e poderá mostrar o nome do profissional responsável e as duas notas da resposta. O manifesto terá apenas metadados técnicos.
+O pacote não conterá planilha, banco, CPF ou outro número de documento. Somente comentários classificados como `Published` poderão aparecer. Cada cartão poderá mostrar o nome consentido da paciente, o profissional responsável e as duas notas; quando o nome estiver ausente, usará **Paciente Master Health**. O manifesto terá apenas metadados técnicos.
 
 ## Etapas
 
@@ -162,8 +163,8 @@ O pacote não conterá planilha, banco, nome do paciente ou CPF. Somente coment�
 
 ## Conclusão esperada
 
-O pacote deverá iniciar corretamente, repetir sem interrupções, permanecer legível à distância e não expor dados pessoais.
+O pacote deverá iniciar corretamente, repetir sem interrupções, permanecer legível à distância e não expor documentos ou dados pessoais não autorizados.
 
 ## Estado atual
 
-Padrão Full HD e Gerador Offline concluídos. O pacote utiliza quatro cartões verticais lado a lado, paginação automática, nome do profissional, notas destacadas, comentários maiores e 30 segundos por grupo. A comunicação pública mostra somente Master Health e mantém o paciente anônimo. A próxima etapa é implementar o Atualizador USB após a aprovação desta revisão visual.
+Padrão Full HD e Gerador Offline concluídos. O pacote utiliza quatro cartões verticais lado a lado, paginação automática, nome do profissional, notas destacadas, comentários maiores e 30 segundos por grupo. A comunicação pública mostra somente Master Health e identifica paciente e profissional nos depoimentos autorizados. A próxima etapa é implementar o Atualizador USB após a aprovação desta revisão visual.

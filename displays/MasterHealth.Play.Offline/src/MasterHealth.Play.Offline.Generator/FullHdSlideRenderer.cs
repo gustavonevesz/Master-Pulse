@@ -236,7 +236,7 @@ public sealed class FullHdSlideRenderer : IDisposable
 
         DrawSingleLineFittedText(
             canvas,
-            comment.ProfessionalName,
+            "Profissional: " + comment.ProfessionalName,
             rect.Left + 38,
             rect.Bottom - 66,
             rect.Width - 76,
@@ -244,7 +244,16 @@ public sealed class FullHdSlideRenderer : IDisposable
             15,
             Accent,
             bold: true);
-        DrawText(canvas, "Paciente Master Health", rect.Left + 38, rect.Bottom - 32, 17, Secondary, bold: true);
+        DrawSingleLineFittedText(
+            canvas,
+            "Paciente: " + comment.PatientDisplayName,
+            rect.Left + 38,
+            rect.Bottom - 32,
+            rect.Width - 76,
+            17,
+            14,
+            Secondary,
+            bold: true);
     }
 
     private void DrawScoreBadge(

@@ -120,11 +120,11 @@ public sealed class OfflinePackageGeneratorTests
             new(new DateOnly(2026, 8, 1), 312, 9.39m, 92.3m)
         ],
         [
-            new(Guid.NewGuid(), "Equipe excelente, cuidadosa e muito atenciosa.", new DateTime(2026, 8, 1, 10, 30, 0), "Dra. Ana Exemplo", 10, 10),
-            new(Guid.NewGuid(), "Atendimento profissional e muito acolhedor.", new DateTime(2026, 8, 1, 9, 15, 0), "Dr. Bruno Exemplo", 9, 10),
-            new(Guid.NewGuid(), "Fui muito bem atendida e me senti acolhida.", new DateTime(2026, 7, 31, 17, 20, 0), "Dra. Carla Exemplo", 10, 9),
-            new(Guid.NewGuid(), "Profissionais atenciosos e atendimento excelente.", new DateTime(2026, 7, 31, 16, 10, 0), "Dr. Diego Exemplo", 9, 9),
-            new(Guid.NewGuid(), "Equipe maravilhosa e muito prestativa.", new DateTime(2026, 7, 31, 15, 0, 0), "Dra. Elisa Exemplo", 10, 10)
+            new(Guid.NewGuid(), "Equipe excelente, cuidadosa e muito atenciosa.", new DateTime(2026, 8, 1, 10, 30, 0), "Dra. Ana Exemplo", "Paciente 01 Exemplo", 10, 10),
+            new(Guid.NewGuid(), "Atendimento profissional e muito acolhedor.", new DateTime(2026, 8, 1, 9, 15, 0), "Dr. Bruno Exemplo", "Paciente 02 Exemplo", 9, 10),
+            new(Guid.NewGuid(), "Fui muito bem atendida e me senti acolhida.", new DateTime(2026, 7, 31, 17, 20, 0), "Dra. Carla Exemplo", "Paciente 03 Exemplo", 10, 9),
+            new(Guid.NewGuid(), "Profissionais atenciosos e atendimento excelente.", new DateTime(2026, 7, 31, 16, 10, 0), "Dr. Diego Exemplo", "Paciente 04 Exemplo", 9, 9),
+            new(Guid.NewGuid(), "Equipe maravilhosa e muito prestativa.", new DateTime(2026, 7, 31, 15, 0, 0), "Dra. Elisa Exemplo", "Paciente 05 Exemplo", 10, 10)
         ],
         new DateTimeOffset(2026, 8, 1, 16, 50, 0, TimeSpan.FromHours(-3)));
 

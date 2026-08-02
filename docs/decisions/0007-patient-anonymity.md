@@ -2,7 +2,7 @@
 
 ## Estado
 
-Aceita em 2 de agosto de 2026.
+Substituída em 2 de agosto de 2026 pela decisão 0008, após confirmação da autorização da empresa e do consentimento das pacientes.
 
 ## Contexto
 

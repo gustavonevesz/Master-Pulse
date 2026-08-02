@@ -42,7 +42,7 @@ public sealed class SurveyImportServiceTests
     }
 
     [Fact]
-    public async Task ImportAsync_DiscardsBlockedCommentAndNeverPersistsPatientColumns()
+    public async Task ImportAsync_DiscardsBlockedCommentAndPatientNameButNeverPersistsCpf()
     {
         var raw = CreateRaw(2,
             "Equipe excelente. Meu CPF é 123.456.789-00.",
@@ -57,8 +57,9 @@ public sealed class SurveyImportServiceTests
         Assert.Equal(CommentDecision.BlockedByPersonalData, stored.CommentDecision);
         Assert.Null(stored.OriginalComment);
         Assert.Null(stored.NormalizedComment);
+        Assert.Null(stored.PatientDisplayName);
         Assert.DoesNotContain(typeof(SurveyResponse).GetProperties(), property =>
-            property.Name.Contains("Patient", StringComparison.OrdinalIgnoreCase) ||
+
             property.Name.Contains("Cpf", StringComparison.OrdinalIgnoreCase));
     }
 
@@ -81,7 +82,7 @@ public sealed class SurveyImportServiceTests
     [Fact]
     public async Task ImportAsync_CleansPublishedDisplayTextAndUsesConfiguredClock()
     {
-        var raw = CreateRaw(2, "  Equipe\r\nexcelente   e atenciosa.  ");
+        var raw = CreateRaw(2, "  Equipe\r\nexcelente   e atenciosa.  ", patientName: "  Paciente   Exemplo  ");
         var repository = new InMemoryRepository();
         var service = CreateService([raw], repository);
 
@@ -89,6 +90,7 @@ public sealed class SurveyImportServiceTests
 
         var stored = Assert.Single(repository.Responses);
         Assert.Equal("Equipe excelente e atenciosa.", stored.OriginalComment);
+        Assert.Equal("Paciente Exemplo", stored.PatientDisplayName);
         Assert.Equal(new DateTime(2026, 8, 1, 15, 0, 0), stored.ImportedAt);
     }
 

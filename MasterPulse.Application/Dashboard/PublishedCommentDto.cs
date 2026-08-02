@@ -5,5 +5,6 @@ public sealed record PublishedCommentDto(
     string Text,
     DateTime RespondedAt,
     string ProfessionalName,
+    string PatientDisplayName,
     int NursingScore,
     int MedicalScore);

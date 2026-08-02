@@ -76,6 +76,7 @@ public sealed class DashboardSnapshotCalculator
                 response.OriginalComment!,
                 response.RespondedAt,
                 response.ProfessionalName,
+                response.PatientDisplayName ?? "Paciente Master Health",
                 response.NursingScore,
                 response.MedicalScore))
             .ToArray();

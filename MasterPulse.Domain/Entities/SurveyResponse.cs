@@ -9,6 +9,7 @@ public sealed class SurveyResponse
     public DateTime RespondedAt { get; set; }
     public string NurseName { get; set; } = string.Empty;
     public string ProfessionalName { get; set; } = string.Empty;
+    public string? PatientDisplayName { get; set; }
     public int NursingScore { get; set; }
     public int MedicalScore { get; set; }
     public string? OriginalComment { get; set; }

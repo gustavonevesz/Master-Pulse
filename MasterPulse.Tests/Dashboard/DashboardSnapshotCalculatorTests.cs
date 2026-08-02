@@ -65,6 +65,7 @@ public sealed class DashboardSnapshotCalculatorTests
             {
                 Assert.Equal("Terceiro elogio.", comment.Text);
                 Assert.Equal("Profissional Exemplo", comment.ProfessionalName);
+                Assert.Equal("Paciente Exemplo", comment.PatientDisplayName);
                 Assert.Equal(10, comment.NursingScore);
                 Assert.Equal(10, comment.MedicalScore);
             },
@@ -131,6 +132,7 @@ public sealed class DashboardSnapshotCalculatorTests
             RespondedAt = respondedAt,
             NurseName = "Enfermeira Exemplo",
             ProfessionalName = "Profissional Exemplo",
+            PatientDisplayName = "Paciente Exemplo",
             NursingScore = nursingScore,
             MedicalScore = medicalScore,
             OriginalComment = decision == CommentDecision.Published ? comment : null,

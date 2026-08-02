@@ -43,7 +43,7 @@ public sealed class SqlitePersistenceTests
     }
 
     [Fact]
-    public async Task Database_DoesNotCreatePatientOrCpfColumns()
+    public async Task Database_CreatesPatientDisplayNameButNeverCpfColumn()
     {
         await using var database = await TestDatabase.CreateAsync();
         await using var command = database.Connection.CreateCommand();
@@ -53,7 +53,7 @@ public sealed class SqlitePersistenceTests
         while (await reader.ReadAsync())
             columns.Add(reader.GetString(1));
 
-        Assert.DoesNotContain(columns, column => column.Contains("Patient", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains("PatientDisplayName", columns);
         Assert.DoesNotContain(columns, column => column.Contains("Cpf", StringComparison.OrdinalIgnoreCase));
     }
 
@@ -104,6 +104,7 @@ public sealed class SqlitePersistenceTests
         RespondedAt = new DateTime(2026, 6, 16, 8, 56, 11),
         NurseName = "Enfermeira Exemplo",
         ProfessionalName = "Profissional Exemplo",
+        PatientDisplayName = "Paciente Exemplo",
         NursingScore = 10,
         MedicalScore = 10,
         OriginalComment = "Equipe excelente.",

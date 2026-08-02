@@ -19,6 +19,7 @@ public sealed class SurveyResponseConfiguration : IEntityTypeConfiguration<Surve
         builder.HasIndex(response => response.SourceHash).IsUnique();
         builder.Property(response => response.NurseName).HasMaxLength(200).IsRequired();
         builder.Property(response => response.ProfessionalName).HasMaxLength(200).IsRequired();
+        builder.Property(response => response.PatientDisplayName).HasMaxLength(200);
         builder.Property(response => response.OriginalComment).HasMaxLength(280);
         builder.Property(response => response.NormalizedComment).HasMaxLength(280);
         builder.Property(response => response.CommentDecision).HasConversion<string>().HasMaxLength(64).IsRequired();
