@@ -2,7 +2,7 @@
 
 ## Estado
 
-Aceita em 1 de agosto de 2026. A regra sobre o nome da paciente foi substituída pela decisão 0008 a paginação do carrossel pela decisão 0009 e a tela de evolução pela decisão 0010.
+Aceita em 1 de agosto de 2026. A regra sobre o nome da paciente foi substituída pela decisão 0008 a paginação do carrossel pela decisão 0009 a tela de evolução pela decisão 0010 e a distribuição interna dos cartões pela decisão 0011.
 
 ## Contexto
 

@@ -162,36 +162,41 @@ public sealed class FullHdSlideRenderer : IDisposable
             <= 190 => 27,
             _ => 24
         };
-        DrawWrappedText(
+        DrawWrappedTextVerticallyCentered(
             canvas,
             comment.Text,
-            rect.Left + 38,
-            rect.Top + 165,
-            rect.Width - 76,
+            new SKRect(rect.Left + 38, rect.Top + 140, rect.Right - 38, rect.Bottom - 165),
             commentSize,
+            21,
             1.28f,
             Primary,
             10);
 
+        using var separator = Paint(AccentMuted, 2);
+        canvas.DrawLine(rect.Left + 28, rect.Bottom - 150, rect.Right - 28, rect.Bottom - 150, separator);
+
+        DrawText(canvas, "PACIENTE", rect.Left + 38, rect.Bottom - 118, 12, Secondary, bold: true);
         DrawSingleLineFittedText(
             canvas,
-            "Profissional: " + comment.ProfessionalName,
+            comment.PatientDisplayName,
             rect.Left + 38,
-            rect.Bottom - 66,
+            rect.Bottom - 88,
             rect.Width - 76,
-            20,
-            15,
-            Accent,
-            bold: true);
-        DrawSingleLineFittedText(
-            canvas,
-            "Paciente: " + comment.PatientDisplayName,
-            rect.Left + 38,
-            rect.Bottom - 32,
-            rect.Width - 76,
-            17,
+            18,
             14,
-            Secondary,
+            Primary,
+            bold: true);
+
+        DrawText(canvas, "PROFISSIONAL", rect.Left + 38, rect.Bottom - 53, 12, Secondary, bold: true);
+        DrawSingleLineFittedText(
+            canvas,
+            comment.ProfessionalName,
+            rect.Left + 38,
+            rect.Bottom - 23,
+            rect.Width - 76,
+            18,
+            14,
+            Accent,
             bold: true);
     }
 
@@ -235,10 +240,43 @@ public sealed class FullHdSlideRenderer : IDisposable
         canvas.DrawText(displayText, x, y, SKTextAlign.Left, font, paint);
     }
 
-    private void DrawWrappedText(SKCanvas canvas, string text, float x, float y, float maxWidth, float size, float lineHeight, SKColor color, int maxLines)
+    private void DrawWrappedTextVerticallyCentered(
+        SKCanvas canvas,
+        string text,
+        SKRect area,
+        float preferredSize,
+        float minimumSize,
+        float lineHeight,
+        SKColor color,
+        int maxLines)
     {
-        using var font = TextFont(size, false);
+        using var font = TextFont(preferredSize, false);
         using var paint = TextPaint(color);
+        IReadOnlyList<string> lines;
+        float textHeight;
+
+        do
+        {
+            lines = WrapLines(text, font, paint, area.Width, maxLines);
+            textHeight = font.Size + Math.Max(0, lines.Count - 1) * font.Size * lineHeight;
+            if (textHeight <= area.Height || font.Size <= minimumSize)
+                break;
+            font.Size -= 1;
+        }
+        while (true);
+
+        var firstBaseline = area.Top + Math.Max(0, (area.Height - textHeight) / 2f) + font.Size;
+        for (var index = 0; index < lines.Count; index++)
+            canvas.DrawText(lines[index], area.Left, firstBaseline + index * font.Size * lineHeight, SKTextAlign.Left, font, paint);
+    }
+
+    private static IReadOnlyList<string> WrapLines(
+        string text,
+        SKFont font,
+        SKPaint paint,
+        float maxWidth,
+        int maxLines)
+    {
         var words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         var lines = new List<string>();
         var current = string.Empty;
@@ -266,8 +304,7 @@ public sealed class FullHdSlideRenderer : IDisposable
             lines[^1] = last.TrimEnd() + "…";
         }
 
-        for (var index = 0; index < lines.Count; index++)
-            canvas.DrawText(lines[index], x, y + index * size * lineHeight, SKTextAlign.Left, font, paint);
+        return lines;
     }
 
     private void DrawText(SKCanvas canvas, string text, float x, float y, float size, SKColor color, bool bold = false)
