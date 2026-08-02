@@ -2,6 +2,8 @@
 
 Estas imagens foram geradas pelo próprio `MasterHealth.Play.Offline.Generator` em 1920 × 1080.
 
+As páginas de depoimentos usam quatro cartões verticais lado a lado, conforme a revisão visual aprovada para avaliação.
+
 - `slide-01-overview.jpg`: indicadores gerais;
 - `slide-02-trend.jpg`: evolução mensal;
 - `slide-03-comments-01.jpg`: primeiro grupo de quatro comentários positivos;

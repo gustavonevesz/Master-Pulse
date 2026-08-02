@@ -26,6 +26,8 @@ A logo oficial está em `assets/brand/master-health-logo.png`. O primeiro layout
 
 O padrão inicial usa fundo azul-petróleo muito escuro, superfícies em petróleo, textos brancos, textos secundários azul-acinzentados e realce turquesa. As telas preservam margens amplas, alto contraste e números grandes. A comunicação pública utiliza somente **Master Health**; “Master Pulse” permanece restrito ao código e à equipe técnica.
 
+Os depoimentos aparecem em até quatro cartões verticais, altos e estreitos, alinhados lado a lado em uma única fileira. Quantidades menores são centralizadas.
+
 ## Conteúdo previsto
 
 - total de avaliações;
@@ -159,4 +161,4 @@ O pacote deverá iniciar corretamente, repetir sem interrupções, permanecer le
 
 ## Estado atual
 
-Padrão Full HD e Gerador Offline revisados, com quatro depoimentos por tela, paginação automática, notas e maior tempo de leitura. A comunicação pública mostra somente Master Health. A etapa aguarda aprovação da nova prévia em `examples/preview/` antes de avançar para o Atualizador USB.
+Padrão Full HD e Gerador Offline revisados, com quatro cartões verticais lado a lado, paginação automática, notas e maior tempo de leitura. A comunicação pública mostra somente Master Health. A etapa aguarda aprovação da nova prévia em `examples/preview/` antes de avançar para o Atualizador USB.

@@ -137,21 +137,16 @@ public sealed class FullHdSlideRenderer : IDisposable
             return;
         }
 
-        const float cardWidth = 820;
-        const float cardHeight = 270;
-        const float columnGap = 80;
-        const float rowGap = 34;
-        const float firstTop = 290;
+        const float cardWidth = 400;
+        const float cardHeight = 600;
+        const float gap = 32;
+        const float top = 280;
+        var totalWidth = comments.Count * cardWidth + (comments.Count - 1) * gap;
+        var startX = (_options.Width - totalWidth) / 2f;
 
         for (var index = 0; index < comments.Count; index++)
         {
-            var row = index / 2;
-            var column = index % 2;
-            var itemsInRow = Math.Min(2, comments.Count - row * 2);
-            var rowWidth = itemsInRow * cardWidth + (itemsInRow - 1) * columnGap;
-            var startX = (_options.Width - rowWidth) / 2f;
-            var left = startX + column * (cardWidth + columnGap);
-            var top = firstTop + row * (cardHeight + rowGap);
+            var left = startX + index * (cardWidth + gap);
             DrawCommentCard(
                 canvas,
                 new SKRect(left, top, left + cardWidth, top + cardHeight),
@@ -210,26 +205,26 @@ public sealed class FullHdSlideRenderer : IDisposable
     {
         using var cardPaint = Paint(Surface, 1);
         canvas.DrawRoundRect(rect, 32, 32, cardPaint);
-        DrawText(canvas, "“", rect.Left + 34, rect.Top + 62, 58, Accent, bold: true);
+        DrawText(canvas, "“", rect.Left + 30, rect.Top + 76, 68, Accent, bold: true);
         DrawText(
             canvas,
             $"ENF. {comment.NursingScore}  •  MÉD. {comment.MedicalScore}",
-            rect.Right - 285,
-            rect.Top + 43,
-            19,
+            rect.Left + 145,
+            rect.Top + 48,
+            18,
             Accent,
             bold: true);
         DrawWrappedText(
             canvas,
             comment.Text,
-            rect.Left + 48,
-            rect.Top + 100,
-            rect.Width - 96,
-            27,
-            1.25f,
+            rect.Left + 38,
+            rect.Top + 135,
+            rect.Width - 76,
+            26,
+            1.3f,
             Primary,
-            4);
-        DrawText(canvas, "Paciente Master Health", rect.Left + 48, rect.Bottom - 30, 19, Secondary, bold: true);
+            12);
+        DrawText(canvas, "Paciente Master Health", rect.Left + 38, rect.Bottom - 38, 18, Secondary, bold: true);
     }
 
     private void DrawWrappedText(SKCanvas canvas, string text, float x, float y, float maxWidth, float size, float lineHeight, SKColor color, int maxLines)

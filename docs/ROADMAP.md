@@ -10,7 +10,7 @@
 
 ## Em andamento
 
-6. Identidade visual e Gerador do Master Health Play Offline: revisado para marca pública Master Health, quatro depoimentos por tela, notas e duração de 20 segundos; aguardando aprovação visual final.
+6. Identidade visual e Gerador do Master Health Play Offline: revisado para marca pública Master Health, quatro cartões verticais lado a lado, notas e duração de 20 segundos; aguardando aprovação visual final.
 
 ## Próximas etapas
 

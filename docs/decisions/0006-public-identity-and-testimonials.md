@@ -17,7 +17,7 @@ Também haverá mais comentários do que cabem em uma tela. Os depoimentos preci
 - o nome da planilha será configuração da fonte de dados e não definirá nomes no código;
 - o nome do paciente não será armazenado nem exibido;
 - cada depoimento poderá mostrar as notas de enfermagem e atendimento médico, sempre provenientes de uma resposta publicada;
-- o gerador dividirá os comentários recentes em páginas de até quatro cartões;
+- o gerador dividirá os comentários recentes em páginas de até quatro cartões verticais alinhados lado a lado;
 - cada página de depoimentos terá duração padrão de 20 segundos;
 - indicadores gerais terão 10 segundos e evolução terá 12 segundos;
 - a prévia no navegador usará transição suave; animação equivalente no USB dependerá do MP4 ou dos recursos da TV.
