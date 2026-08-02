@@ -124,25 +124,42 @@ public sealed class FullHdSlideRenderer : IDisposable
         }
     }
 
-    public void DrawComments(SKCanvas canvas, DashboardSnapshot snapshot)
+    public void DrawComments(
+        SKCanvas canvas,
+        IReadOnlyList<PublishedCommentDto> comments,
+        int pageNumber,
+        int totalPages)
     {
-        DrawHeader(canvas, "O que nossos pacientes dizem", "Comentários aprovados automaticamente");
-        var comments = snapshot.LatestComments.Take(2).ToArray();
-        if (comments.Length == 0)
+        DrawHeader(canvas, "O que nossos pacientes dizem", "Experiências compartilhadas com a Master Health");
+        if (comments.Count == 0)
         {
             DrawCenteredText(canvas, "Novos depoimentos positivos aparecerão aqui.", _options.Width / 2f, 580, 42, Secondary);
             return;
         }
 
-        var cardWidth = comments.Length == 1 ? 1120f : 800f;
-        var gap = 80f;
-        var totalWidth = comments.Length * cardWidth + (comments.Length - 1) * gap;
-        var startX = (_options.Width - totalWidth) / 2f;
-        for (var index = 0; index < comments.Length; index++)
+        const float cardWidth = 820;
+        const float cardHeight = 270;
+        const float columnGap = 80;
+        const float rowGap = 34;
+        const float firstTop = 290;
+
+        for (var index = 0; index < comments.Count; index++)
         {
-            var rect = new SKRect(startX + index * (cardWidth + gap), 340, startX + index * (cardWidth + gap) + cardWidth, 840);
-            DrawCommentCard(canvas, rect, comments[index].Text);
+            var row = index / 2;
+            var column = index % 2;
+            var itemsInRow = Math.Min(2, comments.Count - row * 2);
+            var rowWidth = itemsInRow * cardWidth + (itemsInRow - 1) * columnGap;
+            var startX = (_options.Width - rowWidth) / 2f;
+            var left = startX + column * (cardWidth + columnGap);
+            var top = firstTop + row * (cardHeight + rowGap);
+            DrawCommentCard(
+                canvas,
+                new SKRect(left, top, left + cardWidth, top + cardHeight),
+                comments[index]);
         }
+
+        if (totalPages > 1)
+            DrawCenteredText(canvas, $"{pageNumber} / {totalPages}", _options.Width / 2f, 970, 22, Secondary);
     }
 
     private void DrawBackground(SKCanvas canvas)
@@ -161,7 +178,7 @@ public sealed class FullHdSlideRenderer : IDisposable
             new SKRect(78, 42, 238, 202),
             new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.None),
             null);
-        DrawText(canvas, "MASTER PULSE", 285, 100, 28, Accent, bold: true);
+        DrawText(canvas, "MASTER HEALTH", 285, 100, 28, Accent, bold: true);
         DrawText(canvas, title, 285, 160, 54, Primary, bold: true);
         DrawText(canvas, subtitle, 285, 207, 26, Secondary);
     }
@@ -186,13 +203,33 @@ public sealed class FullHdSlideRenderer : IDisposable
         DrawText(canvas, detail, rect.Left + 38, rect.Bottom - 55, 23, Secondary);
     }
 
-    private void DrawCommentCard(SKCanvas canvas, SKRect rect, string text)
+    private void DrawCommentCard(
+        SKCanvas canvas,
+        SKRect rect,
+        PublishedCommentDto comment)
     {
         using var cardPaint = Paint(Surface, 1);
-        canvas.DrawRoundRect(rect, 40, 40, cardPaint);
-        DrawText(canvas, "“", rect.Left + 42, rect.Top + 100, 100, Accent, bold: true);
-        DrawWrappedText(canvas, text, rect.Left + 60, rect.Top + 150, rect.Width - 120, 38, 1.35f, Primary, 6);
-        DrawText(canvas, "Paciente Master Health", rect.Left + 60, rect.Bottom - 62, 24, Accent, bold: true);
+        canvas.DrawRoundRect(rect, 32, 32, cardPaint);
+        DrawText(canvas, "“", rect.Left + 34, rect.Top + 62, 58, Accent, bold: true);
+        DrawText(
+            canvas,
+            $"ENF. {comment.NursingScore}  •  MÉD. {comment.MedicalScore}",
+            rect.Right - 285,
+            rect.Top + 43,
+            19,
+            Accent,
+            bold: true);
+        DrawWrappedText(
+            canvas,
+            comment.Text,
+            rect.Left + 48,
+            rect.Top + 100,
+            rect.Width - 96,
+            27,
+            1.25f,
+            Primary,
+            4);
+        DrawText(canvas, "Paciente Master Health", rect.Left + 48, rect.Bottom - 30, 19, Secondary, bold: true);
     }
 
     private void DrawWrappedText(SKCanvas canvas, string text, float x, float y, float maxWidth, float size, float lineHeight, SKColor color, int maxLines)

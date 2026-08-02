@@ -24,7 +24,7 @@ Planilha → Master Pulse → Indicadores → Gerador Offline
 
 A logo oficial está em `assets/brand/master-health-logo.png`. O primeiro layout utilizará a versão clara sobre fundo escuro, preservando transparência e proporção. Como o arquivo recebido possui 200 × 200 pixels, a marca será mantida próxima do tamanho original no Full HD para evitar perda de definição.
 
-O padrão inicial usa fundo azul-petróleo muito escuro, superfícies em petróleo, textos brancos, textos secundários azul-acinzentados e realce turquesa. As telas preservam margens amplas, alto contraste, números grandes e no máximo dois comentários por vez para leitura à distância.
+O padrão inicial usa fundo azul-petróleo muito escuro, superfícies em petróleo, textos brancos, textos secundários azul-acinzentados e realce turquesa. As telas preservam margens amplas, alto contraste e números grandes. A comunicação pública utiliza somente **Master Health**; “Master Pulse” permanece restrito ao código e à equipe técnica.
 
 ## Conteúdo previsto
 
@@ -33,6 +33,7 @@ O padrão inicial usa fundo azul-petróleo muito escuro, superfícies em petról
 - percentual de notas altas;
 - evolução da satisfação;
 - comentários positivos aprovados automaticamente;
+- notas de enfermagem e atendimento médico em cada depoimento;
 - identidade visual e data da geração.
 
 ## Saída atual
@@ -41,12 +42,14 @@ O padrão inicial usa fundo azul-petróleo muito escuro, superfícies em petról
 output/
 ├── slide-01-overview.jpg
 ├── slide-02-trend.jpg
-├── slide-03-comments.jpg
+├── slide-03-comments-01.jpg
+├── slide-03-comments-02.jpg
+├── ... uma tela para cada grupo de quatro depoimentos
 ├── fallback.jpg
 └── manifest.json
 ```
 
-Todas as imagens são geradas em 1920 × 1080. O manifesto registra versão, dimensões, tamanho, finalidade, duração sugerida de 12 segundos e SHA-256 de cada arquivo. O MP4 será acrescentado somente depois dos testes reais definirem codec e perfil compatíveis.
+Todas as imagens são geradas em 1920 × 1080. O manifesto registra versão, dimensões, tamanho, finalidade, duração e SHA-256 de cada arquivo. O padrão é 10 segundos para indicadores, 12 para evolução e 20 para cada grupo de quatro depoimentos. O MP4 será acrescentado somente depois dos testes reais definirem codec e perfil compatíveis.
 
 ## Executar o gerador
 
@@ -63,6 +66,12 @@ O exemplo contém somente números e comentários fictícios. As imagens de revi
 ```sh
 dotnet test displays/MasterHealth.Play.Offline/tests/MasterHealth.Play.Offline.Generator.Tests
 ```
+
+## Onde entra o pendrive
+
+O Gerador Offline cria o pacote em uma pasta do computador. A página em `localhost` serve apenas para revisar a aparência e não é o programa final da televisão.
+
+O pendrive entra na etapa seguinte, com o **Atualizador USB**. Esse aplicativo detectará ou preparará o dispositivo, receberá o pacote do gerador, copiará somente os arquivos do manifesto e verificará todos os hashes. Até essa etapa ficar pronta, qualquer cópia manual será apenas um teste técnico, não o fluxo operacional definitivo.
 
 ## Atualização
 
@@ -132,7 +141,7 @@ Codec, resolução, tamanho máximo de arquivo e modo de repetição também ser
 
 ## Privacidade
 
-O pacote não conterá planilha, banco, nome ou CPF. Somente comentários classificados como `Published` poderão aparecer. O manifesto terá apenas metadados técnicos.
+O pacote não conterá planilha, banco, nome do paciente ou CPF. Somente comentários classificados como `Published` poderão aparecer. Cada cartão será anônimo como **Paciente Master Health** e poderá mostrar somente as duas notas da resposta. O manifesto terá apenas metadados técnicos.
 
 ## Etapas
 
@@ -150,4 +159,4 @@ O pacote deverá iniciar corretamente, repetir sem interrupções, permanecer le
 
 ## Estado atual
 
-Padrão Full HD e Gerador Offline implementados, com oito testes automatizados e pacote demonstrativo validado. A etapa aguarda aprovação visual das três prévias em `examples/preview/` antes de avançar para o Atualizador USB.
+Padrão Full HD e Gerador Offline revisados, com quatro depoimentos por tela, paginação automática, notas e maior tempo de leitura. A comunicação pública mostra somente Master Health. A etapa aguarda aprovação da nova prévia em `examples/preview/` antes de avançar para o Atualizador USB.

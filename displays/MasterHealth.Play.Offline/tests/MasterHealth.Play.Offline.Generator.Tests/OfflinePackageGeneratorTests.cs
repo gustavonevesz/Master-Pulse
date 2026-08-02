@@ -22,7 +22,8 @@ public sealed class OfflinePackageGeneratorTests
             Assert.Equal("20260801165000", manifest.Version);
             Assert.Equal(1920, manifest.Width);
             Assert.Equal(1080, manifest.Height);
-            Assert.Equal(4, manifest.Files.Count);
+            Assert.Equal(5, manifest.Files.Count);
+            Assert.Equal(2, manifest.Files.Count(file => file.Purpose == "comments"));
             Assert.True(File.Exists(Path.Combine(output, "manifest.json")));
 
             foreach (var file in manifest.Files)
@@ -42,9 +43,11 @@ public sealed class OfflinePackageGeneratorTests
             var fallback = manifest.Files.Single(file => file.Purpose == "fallback");
             Assert.Equal(overview.Sha256, fallback.Sha256);
             Assert.Equal(0, fallback.DurationSeconds);
+            Assert.Equal(10, overview.DurationSeconds);
+            Assert.Equal(12, manifest.Files.Single(file => file.Purpose == "trend").DurationSeconds);
             Assert.All(
-                manifest.Files.Where(file => file.Purpose != "fallback"),
-                file => Assert.Equal(12, file.DurationSeconds));
+                manifest.Files.Where(file => file.Purpose == "comments"),
+                file => Assert.Equal(20, file.DurationSeconds));
         }
         finally
         {
@@ -78,12 +81,12 @@ public sealed class OfflinePackageGeneratorTests
     }
 
     [Theory]
-    [InlineData(1279, 1080, 12, 92)]
-    [InlineData(1920, 719, 12, 92)]
-    [InlineData(1920, 1080, 9, 92)]
-    [InlineData(1920, 1080, 16, 92)]
-    [InlineData(1920, 1080, 12, 79)]
-    [InlineData(1920, 1080, 12, 101)]
+    [InlineData(1279, 1080, 20, 92)]
+    [InlineData(1920, 719, 20, 92)]
+    [InlineData(1920, 1080, 14, 92)]
+    [InlineData(1920, 1080, 31, 92)]
+    [InlineData(1920, 1080, 20, 79)]
+    [InlineData(1920, 1080, 20, 101)]
     public void Constructor_RejectsIncompatibleOutputOptions(
         int width,
         int height,
@@ -94,7 +97,7 @@ public sealed class OfflinePackageGeneratorTests
         {
             Width = width,
             Height = height,
-            SlideDurationSeconds = duration,
+            CommentsDurationSeconds = duration,
             JpegQuality = quality
         };
 
@@ -117,8 +120,11 @@ public sealed class OfflinePackageGeneratorTests
             new(new DateOnly(2026, 8, 1), 312, 9.39m, 92.3m)
         ],
         [
-            new(Guid.NewGuid(), "Equipe excelente, cuidadosa e muito atenciosa.", new DateTime(2026, 8, 1, 10, 30, 0)),
-            new(Guid.NewGuid(), "Atendimento profissional e muito acolhedor.", new DateTime(2026, 8, 1, 9, 15, 0))
+            new(Guid.NewGuid(), "Equipe excelente, cuidadosa e muito atenciosa.", new DateTime(2026, 8, 1, 10, 30, 0), 10, 10),
+            new(Guid.NewGuid(), "Atendimento profissional e muito acolhedor.", new DateTime(2026, 8, 1, 9, 15, 0), 9, 10),
+            new(Guid.NewGuid(), "Fui muito bem atendida e me senti acolhida.", new DateTime(2026, 7, 31, 17, 20, 0), 10, 9),
+            new(Guid.NewGuid(), "Profissionais atenciosos e atendimento excelente.", new DateTime(2026, 7, 31, 16, 10, 0), 9, 9),
+            new(Guid.NewGuid(), "Equipe maravilhosa e muito prestativa.", new DateTime(2026, 7, 31, 15, 0, 0), 10, 10)
         ],
         new DateTimeOffset(2026, 8, 1, 16, 50, 0, TimeSpan.FromHours(-3)));
 

@@ -74,7 +74,9 @@ public sealed class DashboardSnapshotCalculator
             .Select(response => new PublishedCommentDto(
                 response.Id,
                 response.OriginalComment!,
-                response.RespondedAt))
+                response.RespondedAt,
+                response.NursingScore,
+                response.MedicalScore))
             .ToArray();
 
     private bool IsPositive(SurveyResponse response) =>

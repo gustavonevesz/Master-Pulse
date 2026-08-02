@@ -6,6 +6,8 @@ Sistema de experiência do paciente da Master Health e primeiro módulo do **Mas
 
 O Master Pulse importa pesquisas de satisfação, calcula indicadores e seleciona automaticamente comentários claramente positivos para exibição nas televisões da empresa.
 
+**Master Pulse é um nome técnico interno provisório.** Nas telas públicas aparecerá somente a marca Master Health. O nome da planilha será configurável e não ficará gravado na identidade do código.
+
 O filtro é conservador: para ser publicado, o comentário precisa ter notas suficientes, elogio explícito e nenhum sinal de crítica, conteúdo misto, linguagem ofensiva ou dado pessoal. Quando existe dúvida, o conteúdo é bloqueado. Não existe aprovação manual individual.
 
 ## Objetivos

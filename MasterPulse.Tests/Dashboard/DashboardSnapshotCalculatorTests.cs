@@ -61,7 +61,12 @@ public sealed class DashboardSnapshotCalculatorTests
 
         Assert.Collection(
             snapshot.LatestComments,
-            comment => Assert.Equal("Terceiro elogio.", comment.Text),
+            comment =>
+            {
+                Assert.Equal("Terceiro elogio.", comment.Text);
+                Assert.Equal(10, comment.NursingScore);
+                Assert.Equal(10, comment.MedicalScore);
+            },
             comment => Assert.Equal("Segundo elogio.", comment.Text));
     }
 

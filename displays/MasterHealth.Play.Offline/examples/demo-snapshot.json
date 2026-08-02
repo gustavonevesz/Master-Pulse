@@ -13,8 +13,14 @@
     { "month": "2026-08-01", "responseCount": 312, "averageScore": 9.39, "positiveScorePercentage": 92.3 }
   ],
   "latestComments": [
-    { "surveyResponseId": "11111111-1111-1111-1111-111111111111", "text": "Fui muito bem atendida. A equipe foi cuidadosa e atenciosa.", "respondedAt": "2026-08-01T10:30:00" },
-    { "surveyResponseId": "22222222-2222-2222-2222-222222222222", "text": "Atendimento excelente, profissional e muito acolhedor.", "respondedAt": "2026-08-01T09:15:00" }
+    { "surveyResponseId": "11111111-1111-1111-1111-111111111111", "text": "Fui muito bem atendida. A equipe foi cuidadosa e atenciosa.", "respondedAt": "2026-08-01T10:30:00", "nursingScore": 10, "medicalScore": 10 },
+    { "surveyResponseId": "22222222-2222-2222-2222-222222222222", "text": "Atendimento excelente, profissional e muito acolhedor.", "respondedAt": "2026-08-01T09:15:00", "nursingScore": 9, "medicalScore": 10 },
+    { "surveyResponseId": "33333333-3333-3333-3333-333333333333", "text": "Equipe maravilhosa, atenciosa e muito prestativa.", "respondedAt": "2026-07-31T17:20:00", "nursingScore": 10, "medicalScore": 9 },
+    { "surveyResponseId": "44444444-4444-4444-4444-444444444444", "text": "Fui recebida com muito cuidado e carinho por todos.", "respondedAt": "2026-07-31T16:10:00", "nursingScore": 9, "medicalScore": 9 },
+    { "surveyResponseId": "55555555-5555-5555-5555-555555555555", "text": "Profissionais excelentes e atendimento muito humanizado.", "respondedAt": "2026-07-31T15:00:00", "nursingScore": 10, "medicalScore": 10 },
+    { "surveyResponseId": "66666666-6666-6666-6666-666666666666", "text": "A equipe explicou tudo muito bem e tirou minhas dúvidas.", "respondedAt": "2026-07-31T14:40:00", "nursingScore": 9, "medicalScore": 10 },
+    { "surveyResponseId": "77777777-7777-7777-7777-777777777777", "text": "Atendimento rápido, gentil e muito cuidadoso.", "respondedAt": "2026-07-31T13:30:00", "nursingScore": 10, "medicalScore": 9 },
+    { "surveyResponseId": "88888888-8888-8888-8888-888888888888", "text": "Muito satisfeita com o acolhimento e o profissionalismo.", "respondedAt": "2026-07-31T12:15:00", "nursingScore": 10, "medicalScore": 10 }
   ],
   "lastUpdatedAt": "2026-08-01T16:50:00-03:00"
 }

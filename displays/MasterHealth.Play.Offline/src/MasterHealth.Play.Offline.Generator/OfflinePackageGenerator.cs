@@ -32,12 +32,37 @@ public sealed class OfflinePackageGenerator : IDisposable
         Directory.CreateDirectory(outputDirectory);
         var files = new List<OfflinePackageFile>();
 
-        await RenderAsync("slide-01-overview.jpg", "overview", canvas =>
-            _renderer.DrawOverview(canvas, snapshot));
-        await RenderAsync("slide-02-trend.jpg", "trend", canvas =>
-            _renderer.DrawTrend(canvas, snapshot));
-        await RenderAsync("slide-03-comments.jpg", "comments", canvas =>
-            _renderer.DrawComments(canvas, snapshot));
+        await RenderAsync(
+            "slide-01-overview.jpg",
+            "overview",
+            _options.OverviewDurationSeconds,
+            canvas => _renderer.DrawOverview(canvas, snapshot));
+        await RenderAsync(
+            "slide-02-trend.jpg",
+            "trend",
+            _options.TrendDurationSeconds,
+            canvas => _renderer.DrawTrend(canvas, snapshot));
+
+        var commentPages = snapshot.LatestComments
+            .Chunk(4)
+            .Select(page => (IReadOnlyList<PublishedCommentDto>)page)
+            .ToArray();
+        if (commentPages.Length == 0)
+            commentPages = [(IReadOnlyList<PublishedCommentDto>)Array.Empty<PublishedCommentDto>()];
+
+        for (var index = 0; index < commentPages.Length; index++)
+        {
+            var pageNumber = index + 1;
+            await RenderAsync(
+                $"slide-03-comments-{pageNumber:00}.jpg",
+                "comments",
+                _options.CommentsDurationSeconds,
+                canvas => _renderer.DrawComments(
+                    canvas,
+                    commentPages[index],
+                    pageNumber,
+                    commentPages.Length));
+        }
 
         var overviewPath = Path.Combine(outputDirectory, "slide-01-overview.jpg");
         var fallbackPath = Path.Combine(outputDirectory, "fallback.jpg");
@@ -62,6 +87,7 @@ public sealed class OfflinePackageGenerator : IDisposable
         async Task RenderAsync(
             string fileName,
             string purpose,
+            int durationSeconds,
             Action<SkiaSharp.SKCanvas> draw)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -70,7 +96,7 @@ public sealed class OfflinePackageGenerator : IDisposable
             files.Add(await DescribeAsync(
                 path,
                 purpose,
-                _options.SlideDurationSeconds,
+                durationSeconds,
                 cancellationToken));
         }
     }
