@@ -54,7 +54,7 @@ Não haverá execução automática de programa pelo pendrive. O Atualizador USB
 
 ## Indicadores e snapshot
 
-`DashboardSnapshotService` lê as respostas persistidas e delega os cálculos ao `DashboardSnapshotCalculator`, que não depende de banco ou interface visual. O snapshot contém total de respostas, médias de enfermagem e atendimento médico, percentual de notas altas, quantidade no mês, seis meses de evolução, comentários recentes publicados e horário da geração.
+`DashboardSnapshotService` lê as respostas persistidas e delega os cálculos ao `DashboardSnapshotCalculator`, que não depende de banco ou interface visual. O snapshot contém total de respostas, médias de enfermagem e atendimento médico, percentual de notas altas, quantidade no mês, seis meses de evolução, comentários recentes publicados, profissional responsável e horário da geração.
 
 As médias usam todas as respostas válidas, inclusive notas baixas e respostas sem comentário. Uma avaliação conta como nota alta somente quando as duas notas estão entre o mínimo configurado — inicialmente 8 — e 10. A evolução usa a média das duas notas de cada resposta e apresenta meses sem respostas como ausência de valor, não como nota zero.
 
@@ -74,4 +74,4 @@ manifest.json com versão, duração, tamanho e SHA-256
 
 O renderer usa SkiaSharp e não depende de navegador ou rede. O manifesto não recebe o conteúdo dos comentários nem identificadores de respostas. A primeira saída usa JPEG porque o codec de vídeo ainda depende dos testes nas televisões reais.
 
-Os comentários publicados são divididos automaticamente em páginas de até quatro cartões. O DTO visual inclui texto, data e as duas notas, mas nunca nome ou CPF do paciente. A duração padrão é definida por finalidade: indicadores 10 segundos, evolução 12 segundos e depoimentos 30 segundos. O snapshot fornece por padrão os 12 depoimentos publicados mais recentes, que são exibidos sem repetição antes do reinício do ciclo.
+Os comentários publicados são divididos automaticamente em páginas de até quatro cartões. O DTO visual inclui texto, data, nome do profissional e as duas notas, mas nunca nome ou CPF do paciente. A duração padrão é definida por finalidade: indicadores 10 segundos, evolução 12 segundos e depoimentos 30 segundos. O snapshot fornece por padrão os 12 depoimentos publicados mais recentes, que são exibidos sem repetição antes do reinício do ciclo.

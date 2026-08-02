@@ -205,26 +205,86 @@ public sealed class FullHdSlideRenderer : IDisposable
     {
         using var cardPaint = Paint(Surface, 1);
         canvas.DrawRoundRect(rect, 32, 32, cardPaint);
-        DrawText(canvas, "“", rect.Left + 30, rect.Top + 76, 68, Accent, bold: true);
-        DrawText(
+
+        DrawScoreBadge(
             canvas,
-            $"ENF. {comment.NursingScore}  •  MÉD. {comment.MedicalScore}",
-            rect.Left + 145,
-            rect.Top + 48,
-            18,
-            Accent,
-            bold: true);
+            new SKRect(rect.Left + 28, rect.Top + 26, rect.Left + 194, rect.Top + 112),
+            "ENFERMAGEM",
+            comment.NursingScore);
+        DrawScoreBadge(
+            canvas,
+            new SKRect(rect.Left + 206, rect.Top + 26, rect.Right - 28, rect.Top + 112),
+            "MÉDICO",
+            comment.MedicalScore);
+
+        var commentSize = comment.Text.Length switch
+        {
+            <= 110 => 31,
+            <= 190 => 27,
+            _ => 24
+        };
         DrawWrappedText(
             canvas,
             comment.Text,
             rect.Left + 38,
-            rect.Top + 135,
+            rect.Top + 165,
             rect.Width - 76,
-            26,
-            1.3f,
+            commentSize,
+            1.28f,
             Primary,
-            12);
-        DrawText(canvas, "Paciente Master Health", rect.Left + 38, rect.Bottom - 38, 18, Secondary, bold: true);
+            10);
+
+        DrawSingleLineFittedText(
+            canvas,
+            comment.ProfessionalName,
+            rect.Left + 38,
+            rect.Bottom - 66,
+            rect.Width - 76,
+            20,
+            15,
+            Accent,
+            bold: true);
+        DrawText(canvas, "Paciente Master Health", rect.Left + 38, rect.Bottom - 32, 17, Secondary, bold: true);
+    }
+
+    private void DrawScoreBadge(
+        SKCanvas canvas,
+        SKRect rect,
+        string label,
+        int score)
+    {
+        using var background = Paint(SurfaceStrong, 1);
+        using var border = Paint(AccentMuted, 2, SKPaintStyle.Stroke);
+        canvas.DrawRoundRect(rect, 18, 18, background);
+        canvas.DrawRoundRect(rect, 18, 18, border);
+        DrawCenteredText(canvas, label, rect.MidX, rect.Top + 25, 12, Secondary, bold: true);
+        DrawCenteredText(canvas, score.ToString(Portuguese), rect.MidX, rect.Top + 66, 36, Primary, bold: true);
+    }
+
+    private void DrawSingleLineFittedText(
+        SKCanvas canvas,
+        string text,
+        float x,
+        float y,
+        float maxWidth,
+        float preferredSize,
+        float minimumSize,
+        SKColor color,
+        bool bold)
+    {
+        using var font = TextFont(preferredSize, bold);
+        using var paint = TextPaint(color);
+        while (font.Size > minimumSize && font.MeasureText(text, paint) > maxWidth)
+            font.Size -= 1;
+
+        var displayText = text;
+        while (displayText.Length > 1 && font.MeasureText(displayText + "…", paint) > maxWidth)
+            displayText = displayText[..^1];
+
+        if (displayText.Length < text.Length)
+            displayText = displayText.TrimEnd() + "…";
+
+        canvas.DrawText(displayText, x, y, SKTextAlign.Left, font, paint);
     }
 
     private void DrawWrappedText(SKCanvas canvas, string text, float x, float y, float maxWidth, float size, float lineHeight, SKColor color, int maxLines)

@@ -7,7 +7,7 @@
 3. Persistência: Entity Framework Core, SQLite e migration inicial.
 4. Validação ponta a ponta: Excel até SQLite e reimportação idempotente.
 5. Indicadores e `DashboardSnapshot`: médias, percentual de notas altas, volume mensal, evolução e comentários recentes.
-6. Identidade visual e Gerador do Master Health Play Offline: marca pública Master Health, JPEG Full HD, quatro cartões verticais, notas, rotação dos 12 mais recentes, manifesto SHA-256 e aprovação visual.
+6. Identidade visual e Gerador do Master Health Play Offline: marca pública Master Health, JPEG Full HD, quatro cartões verticais, profissional responsável, notas destacadas, comentários ampliados, rotação dos 12 mais recentes e manifesto SHA-256. Revisão visual final aguardando aprovação.
 
 ## Próximas etapas
 

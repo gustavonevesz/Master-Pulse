@@ -64,6 +64,7 @@ public sealed class DashboardSnapshotCalculatorTests
             comment =>
             {
                 Assert.Equal("Terceiro elogio.", comment.Text);
+                Assert.Equal("Profissional Exemplo", comment.ProfessionalName);
                 Assert.Equal(10, comment.NursingScore);
                 Assert.Equal(10, comment.MedicalScore);
             },

@@ -16,6 +16,7 @@ Também haverá mais comentários do que cabem em uma tela. Os depoimentos preci
 - `Master Pulse` permanece como nome técnico interno provisório do módulo e do repositório;
 - o nome da planilha será configuração da fonte de dados e não definirá nomes no código;
 - o nome do paciente não será armazenado nem exibido;
+- o nome do profissional responsável poderá ser exibido no cartão;
 - cada depoimento poderá mostrar as notas de enfermagem e atendimento médico, sempre provenientes de uma resposta publicada;
 - o gerador dividirá os comentários recentes em páginas de até quatro cartões verticais alinhados lado a lado;
 - cada página de depoimentos terá duração padrão de 30 segundos;
@@ -29,4 +30,5 @@ Também haverá mais comentários do que cabem em uma tela. Os depoimentos preci
 - a privacidade originalmente definida continua preservada;
 - novos depoimentos criam páginas adicionais automaticamente;
 - quatro cartões exigem limite de texto e tipografia própria para manter a leitura à distância;
+- notas usarão blocos minimalistas arredondados e o comentário terá tamanho adaptativo para favorecer a leitura na televisão;
 - a forma final da transição será decidida após o inventário das televisões.

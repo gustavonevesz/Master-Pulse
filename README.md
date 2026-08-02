@@ -17,6 +17,7 @@ O filtro é conservador: para ser publicado, o comentário precisa ter notas suf
 - calcular indicadores com todas as respostas válidas;
 - publicar somente comentários seguros e positivos;
 - nunca enviar nome ou CPF do paciente para as telas;
+- identificar o profissional responsável nos depoimentos autorizados;
 - oferecer exibição Offline por pendrive;
 - evoluir para uma plataforma conectada em equipamentos HDMI.
 
@@ -73,6 +74,7 @@ Consulte o [roadmap completo](docs/ROADMAP.md), a [arquitetura](docs/ARCHITECTUR
 
 - nome e CPF são usados somente de forma transitória;
 - esses campos não existem na tabela SQLite;
+- o nome do profissional pode aparecer no cartão do depoimento, sem identificar o paciente;
 - comentários bloqueados têm seu texto descartado;
 - logs e diagnósticos não devem conter conteúdo completo ou dados pessoais;
 - planilhas, bancos e credenciais não podem entrar no GitHub.

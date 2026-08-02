@@ -28,6 +28,8 @@ O padrão inicial usa fundo azul-petróleo muito escuro, superfícies em petról
 
 Os depoimentos aparecem em até quatro cartões verticais, altos e estreitos, alinhados lado a lado em uma única fileira. Quantidades menores são centralizadas.
 
+Cada cartão prioriza a leitura à distância: o comentário usa tipografia maior e adaptativa, as notas aparecem em dois blocos minimalistas com cantos arredondados e o rodapé identifica o profissional responsável. A autoria do paciente permanece anônima como **Paciente Master Health**.
+
 O carrossel usa por padrão os 12 depoimentos publicados mais recentes, divididos em até três grupos. Cada grupo é diferente do anterior e nenhum depoimento se repete antes de todos os disponíveis aparecerem; depois disso, o ciclo recomeça.
 
 ## Conteúdo previsto
@@ -38,6 +40,7 @@ O carrossel usa por padrão os 12 depoimentos publicados mais recentes, dividido
 - evolução da satisfação;
 - comentários positivos aprovados automaticamente;
 - notas de enfermagem e atendimento médico em cada depoimento;
+- nome do profissional responsável, sem nome do paciente;
 - identidade visual e data da geração.
 
 ## Saída atual
@@ -145,7 +148,7 @@ Codec, resolução, tamanho máximo de arquivo e modo de repetição também ser
 
 ## Privacidade
 
-O pacote não conterá planilha, banco, nome do paciente ou CPF. Somente comentários classificados como `Published` poderão aparecer. Cada cartão será anônimo como **Paciente Master Health** e poderá mostrar somente as duas notas da resposta. O manifesto terá apenas metadados técnicos.
+O pacote não conterá planilha, banco, nome do paciente ou CPF. Somente comentários classificados como `Published` poderão aparecer. Cada cartão será anônimo como **Paciente Master Health** e poderá mostrar o nome do profissional responsável e as duas notas da resposta. O manifesto terá apenas metadados técnicos.
 
 ## Etapas
 
@@ -163,4 +166,4 @@ O pacote deverá iniciar corretamente, repetir sem interrupções, permanecer le
 
 ## Estado atual
 
-Padrão Full HD e Gerador Offline concluídos e aprovados. O pacote utiliza quatro cartões verticais lado a lado, paginação automática, notas e 30 segundos por grupo. A comunicação pública mostra somente Master Health. A próxima etapa é implementar o Atualizador USB.
+Padrão Full HD e Gerador Offline concluídos. O pacote utiliza quatro cartões verticais lado a lado, paginação automática, nome do profissional, notas destacadas, comentários maiores e 30 segundos por grupo. A comunicação pública mostra somente Master Health e mantém o paciente anônimo. A próxima etapa é implementar o Atualizador USB após a aprovação desta revisão visual.
