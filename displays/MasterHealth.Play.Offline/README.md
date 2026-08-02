@@ -28,7 +28,7 @@ O padrão inicial usa fundo azul-petróleo muito escuro, superfícies em petról
 
 Os depoimentos aparecem em até quatro cartões verticais, altos e estreitos, alinhados lado a lado em uma única fileira. Quantidades menores são centralizadas.
 
-Cada cartão prioriza a leitura à distância e é dividido em três áreas: notas, depoimento e identificação. O comentário usa tipografia maior e adaptativa, com quebra calculada e centralização vertical no espaço principal. As notas aparecem em dois blocos minimalistas com cantos arredondados. Uma linha discreta separa o rodapé, que apresenta paciente e profissional com rótulos próprios; quando o nome da paciente estiver ausente, usa **Paciente Master Health**.
+Cada cartão prioriza a leitura à distância e é dividido em três áreas: notas, depoimento e identificação. O comentário usa tipografia maior e adaptativa, com quebra calculada e centralização vertical no espaço principal. As notas aparecem em dois blocos minimalistas com cantos arredondados. Uma linha discreta separa o rodapé, que apresenta paciente e profissional com rótulos próprios e nomes ampliados; quando o nome da paciente estiver ausente, usa **Paciente Master Health**.
 
 O carrossel mantém quatro cartões visíveis e avança um depoimento por vez: o primeiro sai pela esquerda, os três seguintes avançam e um novo cartão entra pela direita. A prévia usa transição de 1,1 segundo e inicia um avanço a cada 6,5 segundos; assim, cada cartão permanece visível por aproximadamente 26 segundos. Os 12 depoimentos mais recentes percorrem o ciclo sem repetição antes do reinício.
 

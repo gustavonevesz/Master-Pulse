@@ -182,8 +182,8 @@ public sealed class FullHdSlideRenderer : IDisposable
             rect.Left + 38,
             rect.Bottom - 88,
             rect.Width - 76,
-            18,
-            14,
+            23,
+            16,
             Primary,
             bold: true);
 
@@ -194,8 +194,8 @@ public sealed class FullHdSlideRenderer : IDisposable
             rect.Left + 38,
             rect.Bottom - 23,
             rect.Width - 76,
-            18,
-            14,
+            23,
+            16,
             Accent,
             bold: true);
     }
