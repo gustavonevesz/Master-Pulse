@@ -24,7 +24,8 @@ Play Offline ou Play Player
 - `MasterPulse.Application`: casos de uso, classificação, hash e importação.
 - `MasterPulse.Infrastructure`: fontes externas, Excel, EF Core e SQLite.
 - `MasterPulse.Tests`: testes unitários, persistência e integração.
-- `MasterHealth.Play.Offline`: pacote de mídia para pendrive.
+- `MasterHealth.Play.Offline.Generator`: geração do pacote de mídia autorizado.
+- `MasterHealth.Play.Offline.Updater`: aplicativo Windows para reconhecer, atualizar e verificar o pendrive.
 - `MasterHealth.Play.Player`: player conectado por HDMI.
 
 ## Limites de privacidade
@@ -37,4 +38,16 @@ Nome e CPF entram apenas no objeto bruto transitório para detecção de dados p
 
 ## Formas de exibição
 
-O Offline gera mídia estática e exige atualização manual do pendrive. O Player consome dados e playlists pela rede, mantém cache e atualiza as telas automaticamente.
+O Offline gera mídia estática. Um aplicativo Windows detecta apenas pendrives previamente preparados, grava o pacote em área temporária, verifica seus hashes e só então ativa a nova versão. A televisão recebe somente arquivos de mídia; a reprodução automática depende do modelo e da configuração.
+
+O Player consome dados e playlists pela rede, mantém cache e atualiza as telas automaticamente. Ligado por HDMI, o equipamento externo executa o sistema e a televisão atua como monitor.
+
+## Limite entre computador, pendrive e TV
+
+```text
+Gerador Offline → pacote versionado → Atualizador USB → pendrive preparado
+                                                        ↓
+                                           TV reproduz MP4/JPG
+```
+
+Não haverá execução automática de programa pelo pendrive. O Atualizador USB fica instalado e em execução no computador, usando os eventos do Windows para perceber a inserção. A TV não executa C# nem o atualizador.

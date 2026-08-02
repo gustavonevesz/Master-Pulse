@@ -21,7 +21,7 @@ O filtro é conservador: para ser publicado, o comentário precisa ter notas suf
 ## Produtos
 
 - **Master Pulse:** pesquisa, indicadores e classificação dos comentários.
-- **[Master Health Play Offline](displays/MasterHealth.Play.Offline/README.md):** primeira entrega, com mídia Full HD para pendrive.
+- **[Master Health Play Offline](displays/MasterHealth.Play.Offline/README.md):** primeira entrega, com mídia Full HD e um atualizador Windows que reconhece e verifica o pendrive preparado.
 - **[Master Health Play Player](displays/MasterHealth.Play.Player/README.md):** evolução conectada, com playlists, atualização automática e cache.
 
 ## Fluxo

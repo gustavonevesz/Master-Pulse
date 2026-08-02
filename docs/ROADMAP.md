@@ -10,12 +10,13 @@
 ## Próximas etapas
 
 5. Indicadores e `DashboardSnapshot`.
-6. Identidade visual e Master Health Play Offline.
-7. Teste do pendrive nas televisões reais.
-8. Google Sheets e sincronização resiliente.
-9. API, diagnóstico e logs estruturados.
-10. Master Health Play Player com SignalR e cache offline.
-11. Conteúdos institucionais, projetos médicos e playlists.
-12. Implantação, backup, monitoramento e documentação operacional.
+6. Identidade visual e Gerador do Master Health Play Offline.
+7. Atualizador USB: preparação, reconhecimento, gravação temporária, verificação SHA-256 e recuperação de falhas.
+8. Inventário e teste das televisões reais: USB, sistema de arquivos, codec, repetição, início automático e HDMI-CEC.
+9. Google Sheets e sincronização resiliente.
+10. API, diagnóstico e logs estruturados.
+11. Master Health Play Player com SignalR e cache offline.
+12. Conteúdos institucionais, projetos médicos e playlists.
+13. Implantação, backup, monitoramento e documentação operacional.
 
 Cada etapa é executada, testada, documentada e commitada antes do início da seguinte.

@@ -1,6 +1,6 @@
 # Master Health Play Offline
 
-Primeira entrega visual do Master Health Play, destinada a televisões que reproduzem conteúdo diretamente por pendrive.
+Primeira entrega visual do Master Health Play, destinada a televisões que reproduzem conteúdo diretamente por pendrive. A atualização será feita por um aplicativo no computador, sem arrastar arquivos manualmente.
 
 ## Objetivo
 
@@ -9,8 +9,16 @@ Gerar uma apresentação Full HD de qualidade, simples de instalar e adequada a 
 ## Fluxo
 
 ```text
-Planilha → Master Pulse → Indicadores → Gerador Offline → Pendrive → TV
+Planilha → Master Pulse → Indicadores → Gerador Offline
+                                              ↓
+                         Atualizador USB → Pendrive → TV
 ```
+
+## Componentes planejados
+
+- **Gerador Offline:** transforma os indicadores autorizados em vídeo, imagem de contingência e manifesto.
+- **Atualizador USB:** aplicativo Windows que detecta um pendrive preparado, mostra seu estado e executa a atualização com validação.
+- **Perfil de TV:** configuração documentada para cada modelo testado, incluindo formato do pendrive, codec, resolução, repetição e forma de iniciar a reprodução.
 
 ## Conteúdo previsto
 
@@ -37,15 +45,60 @@ O codec e o perfil final serão definidos após os testes nas televisões reais.
 1. Importar a planilha.
 2. Gerar um novo pacote.
 3. Conferir versão e data.
-4. Copiar os arquivos para o pendrive.
-5. Substituir o conteúdo na televisão.
+4. Inserir no computador um pendrive preparado para o Master Health Play.
+5. O Atualizador USB reconhece e valida o dispositivo.
+6. Clicar em **Atualizar pendrive**.
+7. O aplicativo verifica espaço e compatibilidade, grava em uma área temporária e valida os arquivos por SHA-256.
+8. Somente após a validação, a nova versão passa a ser a versão ativa.
+9. Aguardar a mensagem **Pronto para remover** antes de retirar o dispositivo.
+10. Conectar o pendrive à televisão e iniciar ou confirmar a reprodução, conforme o perfil daquele modelo.
+
+O aplicativo apresentará estados claros: aguardando pendrive, reconhecido, atualização disponível, atualizando, verificando, pronto para remover e erro.
+
+## Reconhecimento seguro do pendrive
+
+O Windows permite que um aplicativo em execução detecte a conexão de dispositivos removíveis. Isso não será tratado como boot e não dependerá de `autorun.inf`.
+
+Um pendrive será reconhecido como pertencente ao Master Health Play somente quando possuir um marcador técnico criado durante sua preparação, com identificador próprio e versão do formato. O rótulo da unidade poderá ajudar a pessoa a identificá-lo, mas não será a única validação. O sistema nunca atualizará automaticamente o primeiro dispositivo removível encontrado e não apagará arquivos de um pendrive desconhecido.
+
+A preparação inicial e qualquer formatação exigirão confirmação explícita. Para reduzir falhas, recomenda-se um pendrive dedicado ao produto.
+
+## Integridade da atualização
+
+- verificar espaço livre e sistema de arquivos antes de começar;
+- copiar o pacote para uma área temporária no pendrive;
+- validar tamanho e SHA-256 de cada arquivo;
+- preservar a versão anterior até a nova estar completa;
+- ativar o novo manifesto somente depois da validação;
+- fechar todas as gravações antes de informar que o pendrive pode ser removido;
+- oferecer diagnóstico legível sem registrar dados de pacientes.
+
+Esse processo reduz bastante o risco de pacote incompleto ou corrompido, mas nenhum programa consegue garantir integridade se o pendrive for removido fisicamente durante a gravação.
+
+## Comportamento na televisão
+
+A televisão não executará o aplicativo Windows nem o sistema Master Pulse. Pelo USB, ela enxergará arquivos de mídia prontos, como MP4 e JPG.
+
+O reconhecimento e o início automático não são universais: algumas TVs abrem o conteúdo USB, outras apenas mostram um aviso, e outras exigem escolher **USB**, selecionar o vídeo e ativar repetição pelo controle remoto. Modelos profissionais de sinalização costumam oferecer mais opções. Marca, modelo e configuração precisam ser testados antes de prometer reprodução automática.
+
+No futuro Player por HDMI, a televisão funcionará como monitor: o equipamento externo iniciará o sistema e enviará imagem e som. A troca automática para a entrada HDMI poderá depender de HDMI-CEC e da configuração da TV; sem isso, a entrada será selecionada manualmente.
+
+## Compatibilidade do pendrive
+
+O sistema de arquivos será definido depois do inventário das TVs:
+
+- **FAT32:** maior compatibilidade com aparelhos antigos, mas limita cada arquivo a 4 GB;
+- **exFAT:** aceita arquivos maiores, mas pode não ser reconhecido por televisões antigas.
+
+Codec, resolução, tamanho máximo de arquivo e modo de repetição também serão validados em cada modelo real.
 
 ## Limitações
 
-- atualização manual;
+- atualização iniciada por uma pessoa no computador e instalação física na TV;
 - sem Google Sheets direto na TV;
 - sem SignalR ou diagnóstico remoto;
-- comportamento de repetição dependente do modelo da televisão.
+- início automático e comportamento de repetição dependentes do modelo da televisão;
+- risco de falha se o dispositivo for retirado durante uma gravação.
 
 ## Privacidade
 
@@ -57,8 +110,9 @@ O pacote não conterá planilha, banco, nome ou CPF. Somente comentários classi
 2. Criar o padrão visual Full HD.
 3. Montar telas e sequência.
 4. Gerar vídeo e imagem de contingência.
-5. Testar em computador e TVs reais.
-6. Documentar a preparação e atualização do pendrive.
+5. Implementar o Atualizador USB e a preparação segura do pendrive.
+6. Testar em computador e TVs reais.
+7. Documentar o perfil de cada TV e a operação do pendrive.
 
 ## Conclusão esperada
 
