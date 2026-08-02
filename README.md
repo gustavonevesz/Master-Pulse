@@ -61,7 +61,7 @@ Concluído:
 5. validação ponta a ponta do Excel até o banco;
 6. indicadores e `DashboardSnapshot`, incluindo evolução mensal e comentários publicados recentes.
 
-Próxima etapa: identidade visual e Gerador do Master Health Play Offline.
+Em andamento: identidade visual e Gerador do Master Health Play Offline. A logo oficial já foi incorporada ao projeto.
 
 Consulte o [roadmap completo](docs/ROADMAP.md), a [arquitetura](docs/ARCHITECTURE.md), as [decisões](docs/decisions/) e a [política de documentação](docs/DOCUMENTATION.md).
 

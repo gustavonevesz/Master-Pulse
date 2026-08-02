@@ -20,6 +20,10 @@ Planilha → Master Pulse → Indicadores → Gerador Offline
 - **Atualizador USB:** aplicativo Windows que detecta um pendrive preparado, mostra seu estado e executa a atualização com validação.
 - **Perfil de TV:** configuração documentada para cada modelo testado, incluindo formato do pendrive, codec, resolução, repetição e forma de iniciar a reprodução.
 
+## Identidade visual
+
+A logo oficial está em `assets/brand/master-health-logo.png`. O primeiro layout utilizará a versão clara sobre fundo escuro, preservando transparência e proporção. Como o arquivo recebido possui 200 × 200 pixels, a marca será mantida próxima do tamanho original no Full HD para evitar perda de definição.
+
 ## Conteúdo previsto
 
 - total de avaliações;
@@ -124,4 +128,4 @@ O pacote deverá iniciar corretamente, repetir sem interrupções, permanecer le
 
 ## Estado atual
 
-Indicadores e `DashboardSnapshot` concluídos. A próxima etapa é criar a identidade visual e o Gerador Offline.
+Indicadores e `DashboardSnapshot` concluídos. A etapa visual foi iniciada com a incorporação da logo oficial; o padrão Full HD e o Gerador Offline são os próximos itens desta etapa.
