@@ -16,6 +16,8 @@ O Master Health Play Offline terá um Atualizador USB instalado no computador. E
 
 O dispositivo será identificado por um marcador técnico com identificador e versão do formato, não somente pela letra da unidade ou pelo rótulo. A preparação inicial e qualquer formatação exigirão confirmação explícita.
 
+Quando um dispositivo removível compatível ainda não possuir o marcador, o aplicativo oferecerá **Preparar novo pendrive**. A preparação criará uma nova identidade técnica e a estrutura esperada, permitindo substituir um pendrive perdido ou danificado. Será usada sem formatação quando possível; se a formatação for necessária, haverá aviso de perda de dados, confirmação adicional e bloqueio da unidade do sistema operacional.
+
 A atualização seguirá estas regras:
 
 1. validar identidade, sistema de arquivos e espaço livre;

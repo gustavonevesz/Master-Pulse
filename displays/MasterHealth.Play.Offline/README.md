@@ -63,6 +63,10 @@ Um pendrive será reconhecido como pertencente ao Master Health Play somente qua
 
 A preparação inicial e qualquer formatação exigirão confirmação explícita. Para reduzir falhas, recomenda-se um pendrive dedicado ao produto.
 
+Se nenhum pendrive preparado for encontrado, o aplicativo oferecerá **Preparar novo pendrive**. A pessoa poderá comprar outro dispositivo ou reutilizar um pendrive compatível, conferir a unidade selecionada, escolher se deseja manter ou apagar o conteúdo existente e confirmar a preparação. Ao final, o aplicativo criará o marcador técnico, a estrutura de pastas e instalará o pacote atual.
+
+A preparação sem formatação será preferida quando o sistema de arquivos já for compatível. Se for necessário formatar, o aplicativo avisará de forma destacada que todos os arquivos serão apagados, exigirá uma segunda confirmação e nunca selecionará a unidade do Windows.
+
 ## Integridade da atualização
 
 - verificar espaço livre e sistema de arquivos antes de começar;
