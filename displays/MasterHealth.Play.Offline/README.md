@@ -30,7 +30,7 @@ Os depoimentos aparecem em até quatro cartões verticais, altos e estreitos, al
 
 Cada cartão prioriza a leitura à distância: o comentário usa tipografia maior e adaptativa, as notas aparecem em dois blocos minimalistas com cantos arredondados e o rodapé identifica o profissional responsável. O rodapé mostra o nome consentido da paciente e o profissional responsável; quando o nome estiver ausente, usa **Paciente Master Health**.
 
-O carrossel usa por padrão os 12 depoimentos publicados mais recentes, divididos em até três grupos. Cada grupo é diferente do anterior e nenhum depoimento se repete antes de todos os disponíveis aparecerem; depois disso, o ciclo recomeça.
+O carrossel mantém quatro cartões visíveis e avança um depoimento por vez: o primeiro sai pela esquerda, os três seguintes avançam e um novo cartão entra pela direita. A prévia usa transição de 1,1 segundo e inicia um avanço a cada 6,5 segundos; assim, cada cartão permanece visível por aproximadamente 26 segundos. Os 12 depoimentos mais recentes percorrem o ciclo sem repetição antes do reinício.
 
 ## Conteúdo previsto
 
@@ -57,7 +57,7 @@ output/
 └── manifest.json
 ```
 
-Todas as imagens são geradas em 1920 × 1080. O manifesto registra versão, dimensões, tamanho, finalidade, duração e SHA-256 de cada arquivo. O padrão é 10 segundos para indicadores, 12 para evolução e 30 para cada grupo de quatro depoimentos. O MP4 será acrescentado somente depois dos testes reais definirem codec e perfil compatíveis.
+Todas as imagens são geradas em 1920 × 1080. O manifesto registra versão, dimensões, tamanho, finalidade, duração e SHA-256 de cada arquivo. O padrão dos JPEGs de contingência permanece em 10 segundos para indicadores, 12 para evolução e 30 para cada grupo de quatro depoimentos. O movimento contínuo validado no navegador será produzido em MP4 somente depois dos testes reais definirem codec e perfil compatíveis.
 
 ## Executar o gerador
 
@@ -167,4 +167,4 @@ O pacote deverá iniciar corretamente, repetir sem interrupções, permanecer le
 
 ## Estado atual
 
-Padrão Full HD e Gerador Offline concluídos. O pacote utiliza quatro cartões verticais lado a lado, paginação automática, nome do profissional, notas destacadas, comentários maiores e 30 segundos por grupo. A comunicação pública mostra somente Master Health e identifica paciente e profissional nos depoimentos autorizados. A próxima etapa é implementar o Atualizador USB após a aprovação desta revisão visual.
+Padrão Full HD e Gerador Offline concluídos. A prévia mantém quatro cartões verticais e move um cartão por vez, com paciente, profissional, notas destacadas e comentários ampliados. Os JPEGs permanecem como contingência estática; a animação final do pendrive dependerá do MP4 compatível com as TVs reais. A próxima etapa é aprovar esta revisão visual e implementar o Atualizador USB.

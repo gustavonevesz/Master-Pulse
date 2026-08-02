@@ -65,9 +65,9 @@ Concluído:
 5. validação ponta a ponta do Excel até o banco;
 6. indicadores e `DashboardSnapshot`, incluindo evolução mensal e comentários publicados recentes.
 
-Concluídos: identidade visual e Gerador do Master Health Play Offline, com prévias Full HD aprovadas.
+Concluídos: identidade visual e Gerador do Master Health Play Offline. A revisão atual apresenta carrossel contínuo, com quatro cartões visíveis e avanço de um depoimento por vez.
 
-Próxima etapa: Atualizador USB para preparar, reconhecer, atualizar e verificar pendrives.
+Próxima etapa: aprovar o movimento do carrossel e então implementar o Atualizador USB; o MP4 será validado nos modelos reais de televisão.
 
 Consulte o [roadmap completo](docs/ROADMAP.md), a [arquitetura](docs/ARCHITECTURE.md), as [decisões](docs/decisions/) e a [política de documentação](docs/DOCUMENTATION.md).
 
