@@ -74,4 +74,4 @@ manifest.json com versão, duração, tamanho e SHA-256
 
 O renderer usa SkiaSharp e não depende de navegador ou rede. O manifesto não recebe o conteúdo dos comentários nem identificadores de respostas. A primeira saída usa JPEG porque o codec de vídeo ainda depende dos testes nas televisões reais.
 
-Os comentários publicados são divididos automaticamente em páginas de até quatro cartões. O DTO visual inclui texto, data e as duas notas, mas nunca nome ou CPF do paciente. A duração padrão é definida por finalidade: indicadores 10 segundos, evolução 12 segundos e depoimentos 20 segundos.
+Os comentários publicados são divididos automaticamente em páginas de até quatro cartões. O DTO visual inclui texto, data e as duas notas, mas nunca nome ou CPF do paciente. A duração padrão é definida por finalidade: indicadores 10 segundos, evolução 12 segundos e depoimentos 30 segundos. O snapshot fornece por padrão os 12 depoimentos publicados mais recentes, que são exibidos sem repetição antes do reinício do ciclo.

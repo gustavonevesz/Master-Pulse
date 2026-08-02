@@ -7,7 +7,8 @@ As páginas de depoimentos usam quatro cartões verticais lado a lado, conforme 
 - `slide-01-overview.jpg`: indicadores gerais;
 - `slide-02-trend.jpg`: evolução mensal;
 - `slide-03-comments-01.jpg`: primeiro grupo de quatro comentários positivos;
-- `slide-03-comments-02.jpg`: segundo grupo demonstrativo de quatro comentários positivos.
+- `slide-03-comments-02.jpg`: segundo grupo demonstrativo de quatro comentários positivos;
+- `slide-03-comments-03.jpg`: terceiro grupo demonstrativo de quatro comentários positivos.
 
 Todos os números, identificadores e textos do exemplo são fictícios. As imagens servem apenas para revisão da identidade visual e não devem ser tratadas como resultados reais da Master Health.
 

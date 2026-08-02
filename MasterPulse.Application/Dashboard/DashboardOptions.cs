@@ -4,7 +4,7 @@ public sealed record DashboardOptions
 {
     public int MinimumPositiveScore { get; init; } = 8;
     public int TrendMonths { get; init; } = 6;
-    public int LatestCommentsLimit { get; init; } = 10;
+    public int LatestCommentsLimit { get; init; } = 12;
 
     internal void Validate()
     {

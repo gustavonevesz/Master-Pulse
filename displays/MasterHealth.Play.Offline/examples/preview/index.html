@@ -29,8 +29,9 @@
     const slides = [
       { file: "slide-01-overview.jpg", duration: 10000 },
       { file: "slide-02-trend.jpg", duration: 12000 },
-      { file: "slide-03-comments-01.jpg", duration: 20000 },
-      { file: "slide-03-comments-02.jpg", duration: 20000 }
+      { file: "slide-03-comments-01.jpg", duration: 30000 },
+      { file: "slide-03-comments-02.jpg", duration: 30000 },
+      { file: "slide-03-comments-03.jpg", duration: 30000 }
     ];
     const image = document.querySelector("#slide");
     const status = document.querySelector("#status");
@@ -42,9 +43,10 @@
       clearTimeout(timer);
       image.classList.add("changing");
       setTimeout(() => {
+        image.onload = () => image.classList.remove("changing");
         image.src = slides[current].file;
         status.textContent = `${current + 1} / ${slides.length}`;
-        image.onload = () => image.classList.remove("changing");
+        if (image.complete) image.classList.remove("changing");
         timer = setTimeout(() => show(current + 1), slides[current].duration);
       }, instant ? 0 : 400);
     }

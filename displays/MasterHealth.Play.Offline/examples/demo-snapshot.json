@@ -20,7 +20,11 @@
     { "surveyResponseId": "55555555-5555-5555-5555-555555555555", "text": "Profissionais excelentes e atendimento muito humanizado.", "respondedAt": "2026-07-31T15:00:00", "nursingScore": 10, "medicalScore": 10 },
     { "surveyResponseId": "66666666-6666-6666-6666-666666666666", "text": "A equipe explicou tudo muito bem e tirou minhas dúvidas.", "respondedAt": "2026-07-31T14:40:00", "nursingScore": 9, "medicalScore": 10 },
     { "surveyResponseId": "77777777-7777-7777-7777-777777777777", "text": "Atendimento rápido, gentil e muito cuidadoso.", "respondedAt": "2026-07-31T13:30:00", "nursingScore": 10, "medicalScore": 9 },
-    { "surveyResponseId": "88888888-8888-8888-8888-888888888888", "text": "Muito satisfeita com o acolhimento e o profissionalismo.", "respondedAt": "2026-07-31T12:15:00", "nursingScore": 10, "medicalScore": 10 }
+    { "surveyResponseId": "88888888-8888-8888-8888-888888888888", "text": "Muito satisfeita com o acolhimento e o profissionalismo.", "respondedAt": "2026-07-31T12:15:00", "nursingScore": 10, "medicalScore": 10 },
+    { "surveyResponseId": "99999999-9999-9999-9999-999999999999", "text": "Todos foram muito gentis e me deixaram tranquila.", "respondedAt": "2026-07-31T11:45:00", "nursingScore": 9, "medicalScore": 9 },
+    { "surveyResponseId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa", "text": "Recebi orientações claras e um atendimento excelente.", "respondedAt": "2026-07-31T11:10:00", "nursingScore": 10, "medicalScore": 10 },
+    { "surveyResponseId": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb", "text": "Equipe competente, cuidadosa e muito acolhedora.", "respondedAt": "2026-07-31T10:40:00", "nursingScore": 10, "medicalScore": 9 },
+    { "surveyResponseId": "cccccccc-cccc-cccc-cccc-cccccccccccc", "text": "Adorei o atendimento e fui muito bem recebida.", "respondedAt": "2026-07-31T10:05:00", "nursingScore": 9, "medicalScore": 10 }
   ],
   "lastUpdatedAt": "2026-08-01T16:50:00-03:00"
 }

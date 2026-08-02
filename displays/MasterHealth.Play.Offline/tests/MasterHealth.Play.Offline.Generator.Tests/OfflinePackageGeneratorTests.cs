@@ -47,7 +47,7 @@ public sealed class OfflinePackageGeneratorTests
             Assert.Equal(12, manifest.Files.Single(file => file.Purpose == "trend").DurationSeconds);
             Assert.All(
                 manifest.Files.Where(file => file.Purpose == "comments"),
-                file => Assert.Equal(20, file.DurationSeconds));
+                file => Assert.Equal(30, file.DurationSeconds));
         }
         finally
         {
@@ -81,12 +81,12 @@ public sealed class OfflinePackageGeneratorTests
     }
 
     [Theory]
-    [InlineData(1279, 1080, 20, 92)]
-    [InlineData(1920, 719, 20, 92)]
-    [InlineData(1920, 1080, 14, 92)]
-    [InlineData(1920, 1080, 31, 92)]
-    [InlineData(1920, 1080, 20, 79)]
-    [InlineData(1920, 1080, 20, 101)]
+    [InlineData(1279, 1080, 30, 92)]
+    [InlineData(1920, 719, 30, 92)]
+    [InlineData(1920, 1080, 19, 92)]
+    [InlineData(1920, 1080, 61, 92)]
+    [InlineData(1920, 1080, 30, 79)]
+    [InlineData(1920, 1080, 30, 101)]
     public void Constructor_RejectsIncompatibleOutputOptions(
         int width,
         int height,

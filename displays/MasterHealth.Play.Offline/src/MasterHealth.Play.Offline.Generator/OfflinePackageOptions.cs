@@ -6,7 +6,7 @@ public sealed record OfflinePackageOptions
     public int Height { get; init; } = 1080;
     public int OverviewDurationSeconds { get; init; } = 10;
     public int TrendDurationSeconds { get; init; } = 12;
-    public int CommentsDurationSeconds { get; init; } = 20;
+    public int CommentsDurationSeconds { get; init; } = 30;
     public int JpegQuality { get; init; } = 92;
 
     internal void Validate()
@@ -23,7 +23,7 @@ public sealed record OfflinePackageOptions
         if (TrendDurationSeconds is < 8 or > 20)
             throw new ArgumentOutOfRangeException(nameof(TrendDurationSeconds));
 
-        if (CommentsDurationSeconds is < 15 or > 30)
+        if (CommentsDurationSeconds is < 20 or > 60)
             throw new ArgumentOutOfRangeException(nameof(CommentsDurationSeconds));
 
         if (JpegQuality is < 80 or > 100)

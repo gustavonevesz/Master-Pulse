@@ -12,7 +12,7 @@ Ao mesmo tempo, é necessário construir e validar o padrão visual, gerar mídi
 
 ## Decisão
 
-O primeiro Gerador Offline produzirá telas JPEG em 1920 × 1080, uma imagem de contingência e um `manifest.json`. Indicadores terão duração sugerida de 10 segundos, evolução 12 segundos e cada página de depoimentos 20 segundos.
+O primeiro Gerador Offline produzirá telas JPEG em 1920 × 1080, uma imagem de contingência e um `manifest.json`. Indicadores terão duração sugerida de 10 segundos, evolução 12 segundos e cada página de depoimentos 30 segundos.
 
 O pacote conterá:
 

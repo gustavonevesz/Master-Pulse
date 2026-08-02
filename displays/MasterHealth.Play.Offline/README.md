@@ -28,6 +28,8 @@ O padrão inicial usa fundo azul-petróleo muito escuro, superfícies em petról
 
 Os depoimentos aparecem em até quatro cartões verticais, altos e estreitos, alinhados lado a lado em uma única fileira. Quantidades menores são centralizadas.
 
+O carrossel usa por padrão os 12 depoimentos publicados mais recentes, divididos em até três grupos. Cada grupo é diferente do anterior e nenhum depoimento se repete antes de todos os disponíveis aparecerem; depois disso, o ciclo recomeça.
+
 ## Conteúdo previsto
 
 - total de avaliações;
@@ -51,7 +53,7 @@ output/
 └── manifest.json
 ```
 
-Todas as imagens são geradas em 1920 × 1080. O manifesto registra versão, dimensões, tamanho, finalidade, duração e SHA-256 de cada arquivo. O padrão é 10 segundos para indicadores, 12 para evolução e 20 para cada grupo de quatro depoimentos. O MP4 será acrescentado somente depois dos testes reais definirem codec e perfil compatíveis.
+Todas as imagens são geradas em 1920 × 1080. O manifesto registra versão, dimensões, tamanho, finalidade, duração e SHA-256 de cada arquivo. O padrão é 10 segundos para indicadores, 12 para evolução e 30 para cada grupo de quatro depoimentos. O MP4 será acrescentado somente depois dos testes reais definirem codec e perfil compatíveis.
 
 ## Executar o gerador
 
