@@ -12,7 +12,7 @@
 ## Próximas etapas
 
 7. Atualizador USB: preparação, reconhecimento, gravação temporária, verificação SHA-256 e recuperação de falhas.
-8. Inventário e teste das televisões reais: USB, sistema de arquivos, codec MP4 do carrossel, repetição, início automático e HDMI-CEC.
+8. Inventário e teste das televisões reais: USB, sistema de arquivos, codec MP4 do carrossel, proporção 16:9, overscan, repetição, início automático e HDMI-CEC.
 9. Google Sheets e sincronização resiliente.
 10. API, diagnóstico e logs estruturados.
 11. Master Health Play Player com SignalR e cache offline.

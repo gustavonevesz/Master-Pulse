@@ -24,7 +24,7 @@ Planilha → Master Pulse → Indicadores → Gerador Offline
 
 A logo oficial está em `assets/brand/master-health-logo.png`. O primeiro layout utilizará a versão clara sobre fundo escuro, preservando transparência e proporção. Como o arquivo recebido possui 200 × 200 pixels, a marca será mantida próxima do tamanho original no Full HD para evitar perda de definição.
 
-O padrão inicial usa fundo azul-petróleo muito escuro, superfícies em petróleo, textos brancos, textos secundários azul-acinzentados e realce turquesa. As telas preservam margens amplas, alto contraste e números grandes. A comunicação pública utiliza somente **Master Health**; “Master Pulse” permanece restrito ao código e à equipe técnica.
+O padrão inicial usa fundo azul-petróleo muito escuro, superfícies em petróleo, textos brancos, textos secundários azul-acinzentados e realce turquesa. Na prévia, qualquer área excedente fora do quadro 16:9 recebe a mesma cor do painel, evitando cantos pretos sem esticar ou cortar o conteúdo. As telas preservam margens amplas, alto contraste e números grandes. A comunicação pública utiliza somente **Master Health**; “Master Pulse” permanece restrito ao código e à equipe técnica.
 
 Os depoimentos aparecem em até quatro cartões verticais, altos e estreitos, alinhados lado a lado em uma única fileira. Quantidades menores são centralizadas.
 
