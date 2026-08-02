@@ -163,4 +163,4 @@ O pacote deverá iniciar corretamente, repetir sem interrupções, permanecer le
 
 ## Estado atual
 
-Padrão Full HD e Gerador Offline revisados, com quatro cartões verticais lado a lado, paginação automática, notas e maior tempo de leitura. A comunicação pública mostra somente Master Health. A etapa aguarda aprovação da nova prévia em `examples/preview/` antes de avançar para o Atualizador USB.
+Padrão Full HD e Gerador Offline concluídos e aprovados. O pacote utiliza quatro cartões verticais lado a lado, paginação automática, notas e 30 segundos por grupo. A comunicação pública mostra somente Master Health. A próxima etapa é implementar o Atualizador USB.
