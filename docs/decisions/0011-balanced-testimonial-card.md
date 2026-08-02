@@ -10,6 +10,7 @@ Comentários curtos ocupavam apenas o início do cartão, enquanto paciente e pr
 
 ## Decisão
 
+- ampliar as margens internas superior e inferior;
 - dividir o cartão em três áreas: notas, depoimento e identificação;
 - centralizar verticalmente o depoimento dentro da área principal;
 - calcular as quebras de linha antes de posicionar o texto;

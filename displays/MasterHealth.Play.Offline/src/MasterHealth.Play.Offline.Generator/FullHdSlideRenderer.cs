@@ -147,12 +147,12 @@ public sealed class FullHdSlideRenderer : IDisposable
 
         DrawScoreBadge(
             canvas,
-            new SKRect(rect.Left + 28, rect.Top + 26, rect.Left + 194, rect.Top + 112),
+            new SKRect(rect.Left + 28, rect.Top + 34, rect.Left + 194, rect.Top + 120),
             "ENFERMAGEM",
             comment.NursingScore);
         DrawScoreBadge(
             canvas,
-            new SKRect(rect.Left + 206, rect.Top + 26, rect.Right - 28, rect.Top + 112),
+            new SKRect(rect.Left + 206, rect.Top + 34, rect.Right - 28, rect.Top + 120),
             "MÉDICO",
             comment.MedicalScore);
 
@@ -165,7 +165,7 @@ public sealed class FullHdSlideRenderer : IDisposable
         DrawWrappedTextVerticallyCentered(
             canvas,
             comment.Text,
-            new SKRect(rect.Left + 38, rect.Top + 140, rect.Right - 38, rect.Bottom - 165),
+            new SKRect(rect.Left + 38, rect.Top + 154, rect.Right - 38, rect.Bottom - 185),
             commentSize,
             21,
             1.28f,
@@ -173,26 +173,26 @@ public sealed class FullHdSlideRenderer : IDisposable
             10);
 
         using var separator = Paint(AccentMuted, 2);
-        canvas.DrawLine(rect.Left + 28, rect.Bottom - 150, rect.Right - 28, rect.Bottom - 150, separator);
+        canvas.DrawLine(rect.Left + 28, rect.Bottom - 166, rect.Right - 28, rect.Bottom - 166, separator);
 
-        DrawText(canvas, "PACIENTE", rect.Left + 38, rect.Bottom - 118, 12, Secondary, bold: true);
+        DrawText(canvas, "PACIENTE", rect.Left + 38, rect.Bottom - 134, 12, Secondary, bold: true);
         DrawSingleLineFittedText(
             canvas,
             comment.PatientDisplayName,
             rect.Left + 38,
-            rect.Bottom - 88,
+            rect.Bottom - 103,
             rect.Width - 76,
             26,
             18,
             Primary,
             bold: true);
 
-        DrawText(canvas, "PROFISSIONAL", rect.Left + 38, rect.Bottom - 53, 12, Secondary, bold: true);
+        DrawText(canvas, "PROFISSIONAL", rect.Left + 38, rect.Bottom - 66, 12, Secondary, bold: true);
         DrawSingleLineFittedText(
             canvas,
             comment.ProfessionalName,
             rect.Left + 38,
-            rect.Bottom - 23,
+            rect.Bottom - 34,
             rect.Width - 76,
             26,
             18,
