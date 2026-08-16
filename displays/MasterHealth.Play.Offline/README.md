@@ -1,6 +1,6 @@
 # Master Health Play Offline
 
-Primeira entrega visual do Master Health Play, destinada a televisões que reproduzem conteúdo diretamente por pendrive. A atualização será feita por um aplicativo no computador, sem arrastar arquivos manualmente.
+Entrega de contingência do Master Health Play para televisões que reproduzem conteúdo diretamente por pendrive. O produto principal passou a ser o [Player conectado](../MasterHealth.Play.Player/README.md), executado em equipamento HDMI.
 
 ## Objetivo
 
@@ -57,7 +57,7 @@ output/
 
 Todas as imagens são geradas em 1920 × 1080. O manifesto registra versão, dimensões, tamanho, finalidade, duração e SHA-256 de cada arquivo. O padrão dos JPEGs de contingência permanece em 10 segundos para indicadores e 30 segundos para cada grupo de quatro depoimentos. O movimento contínuo validado no navegador será produzido em MP4 somente depois dos testes reais definirem codec e perfil compatíveis.
 
-## Executar o gerador
+## Executar o gerado
 
 ```sh
 dotnet run --project displays/MasterHealth.Play.Offline/src/MasterHealth.Play.Offline.Generator -- \
@@ -165,4 +165,4 @@ O pacote deverá iniciar corretamente, repetir sem interrupções, permanecer le
 
 ## Estado atual
 
-Padrão Full HD e Gerador Offline concluídos. A sequência exibe indicadores gerais e depois o carrossel; a tela de evolução foi removida. A prévia mantém quatro cartões verticais e move um cartão por vez, com paciente, profissional, notas destacadas e comentários ampliados. Os JPEGs permanecem como contingência estática; a animação final do pendrive dependerá do MP4 compatível com as TVs reais. A próxima etapa é aprovar esta revisão visual e implementar o Atualizador USB.
+Padrão Full HD e Gerador Offline concluídos. A sequência exibe indicadores gerais e depois o carrossel; a tela de evolução foi removida. A prévia mantém quatro cartões verticais e move um cartão por vez, com paciente, profissional, notas destacadas e comentários ampliados. Os JPEGs permanecem como contingência estática. O Atualizador USB e o MP4 foram repriorizados para depois da primeira implantação do Player conectado, sem remover o código ou as decisões já concluídas.

@@ -1,5 +1,7 @@
 # Decisão 0001 — Duas formas de exibição
 
+Prioridade atualizada pela decisão 0013: o Player conectado é o produto principal e o Offline permanece como contingência.
+
 ## Contexto
 
 A empresa pode possuir televisões Smart e não Smart, de marcas e idades diferentes.
