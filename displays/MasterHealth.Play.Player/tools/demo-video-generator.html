@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Gerador de vídeo demonstrativo</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #07191d; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <canvas width="1920" height="1080"></canvas>
+  <script>
+    const variants = {
+      light: { colors: ["#07191d", "#174a50", "#79e6e2"], speed: .72 },
+      breeze: { colors: ["#0b1d23", "#4d343d", "#d9a7a9"], speed: .54 },
+      horizon: { colors: ["#07191d", "#18363f", "#d6c59c"], speed: .42 }
+    };
+    const parameters = new URLSearchParams(location.search);
+    const name = parameters.get("name") || "light";
+    const configuration = variants[name] || variants.light;
+    const canvas = document.querySelector("canvas");
+    const context = canvas.getContext("2d");
+    const duration = 6;
+    const framesPerSecond = 24;
+    const stream = canvas.captureStream(framesPerSecond);
+    const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
+      ? "video/webm;codecs=vp9"
+      : "video/webm;codecs=vp8";
+    const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 1800000 });
+    const chunks = [];
+    let startedAt;
+
+    recorder.addEventListener("dataavailable", event => {
+      if (event.data.size) chunks.push(event.data);
+    });
+    recorder.addEventListener("stop", async () => {
+      const blob = new Blob(chunks, { type: mimeType });
+      const response = await fetch(`/upload?name=lifestyle-${name}.webm`, {
+        method: "POST",
+        headers: { "Content-Type": "video/webm" },
+        body: blob
+      });
+      document.title = response.ok ? "DONE" : "ERROR";
+    });
+
+    function drawFrame(now) {
+      startedAt ??= now;
+      const elapsed = (now - startedAt) / 1000;
+      const progress = Math.min(elapsed / duration, 1);
+      const wave = progress * Math.PI * 2 * configuration.speed;
+
+      const background = context.createLinearGradient(0, 0, canvas.width, canvas.height);
+      background.addColorStop(0, configuration.colors[0]);
+      background.addColorStop(.56 + Math.sin(wave) * .08, configuration.colors[1]);
+      background.addColorStop(1, configuration.colors[0]);
+      context.fillStyle = background;
+      context.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let index = 0; index < 5; index++) {
+        const phase = wave + index * 1.18;
+        const x = canvas.width * (.18 + index * .17) + Math.sin(phase) * 170;
+        const y = canvas.height * (.28 + (index % 3) * .2) + Math.cos(phase * .8) * 120;
+        const radius = 250 + index * 42;
+        const glow = context.createRadialGradient(x, y, 0, x, y, radius);
+        glow.addColorStop(0, `${configuration.colors[2]}48`);
+        glow.addColorStop(1, `${configuration.colors[2]}00`);
+        context.fillStyle = glow;
+        context.beginPath();
+        context.arc(x, y, radius, 0, Math.PI * 2);
+        context.fill();
+      }
+
+      context.globalAlpha = .22;
+      context.strokeStyle = configuration.colors[2];
+      context.lineWidth = 3;
+      for (let line = 0; line < 4; line++) {
+        const offset = line * 140 + Math.sin(wave + line) * 70;
+        context.beginPath();
+        context.moveTo(-100, 420 + offset);
+        context.bezierCurveTo(420, 180 + offset, 1180, 760 - offset / 3, 2020, 330 + offset / 2);
+        context.stroke();
+      }
+      context.globalAlpha = 1;
+
+      if (progress < 1) {
+        requestAnimationFrame(drawFrame);
+      } else {
+        recorder.stop();
+        stream.getTracks().forEach(track => track.stop());
+      }
+    }
+
+    recorder.start(250);
+    requestAnimationFrame(drawFrame);
+  </script>
+</body>
+</html>

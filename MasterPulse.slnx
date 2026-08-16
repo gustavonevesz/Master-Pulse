@@ -3,4 +3,5 @@
   <Project Path="MasterPulse.Application/MasterPulse.Application.csproj" />
   <Project Path="MasterPulse.Infrastructure/MasterPulse.Infrastructure.csproj" />
   <Project Path="MasterPulse.Tests/MasterPulse.Tests.csproj" />
+  <Project Path="displays/MasterHealth.Play.Player/src/MasterHealth.Play.Player/MasterHealth.Play.Player.csproj" />
 </Solution>
