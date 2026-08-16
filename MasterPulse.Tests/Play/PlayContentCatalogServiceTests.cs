@@ -58,6 +58,60 @@ public sealed class PlayContentCatalogServiceTests
         Assert.Contains(catalog.Issues, issue => issue.ReasonCode == "missing_required_content");
     }
 
+    [Fact]
+    public async Task GetAsync_AcceptsMutedLifestyleVideoWithoutTitle()
+    {
+        var source = new StubSource([
+            Create("lifestyle", "LifestyleVideo") with
+            {
+                Title = " ",
+                Body = "  Seu corpo.   Sua história.  Sua escolha. ",
+                VideoUrl = "/media/demo/lifestyle-light.webm",
+                PosterUrl = "/media/demo/lifestyle-light.jpg",
+                VideoLayout = "Visual",
+                VideoPlaybackMode = "Contain",
+                IsMuted = true,
+                Loop = true
+            }
+        ]);
+        var service = new PlayContentCatalogService([source], new FixedTimeProvider(Now));
+
+        var catalog = await service.GetAsync(CancellationToken.None);
+
+        var item = Assert.Single(catalog.Items);
+        Assert.Equal(PlayContentType.LifestyleVideo, item.Type);
+        Assert.Null(item.Title);
+        Assert.Equal("Seu corpo. Sua história. Sua escolha.", item.Body);
+        Assert.NotNull(item.Video);
+        Assert.Equal(PlayVideoLayout.Visual, item.Video.Layout);
+        Assert.Equal(PlayVideoPlaybackMode.Contain, item.Video.PlaybackMode);
+        Assert.True(item.Video.IsMuted);
+        Assert.True(item.Video.Loop);
+        Assert.Empty(catalog.Issues);
+    }
+
+    [Fact]
+    public async Task GetAsync_RejectsLifestyleVideoWithoutSafeMutedSource()
+    {
+        var source = new StubSource([
+            Create("missing", "LifestyleVideo"),
+            Create("unsafe", "LifestyleVideo") with { VideoUrl = "http://example.test/video.mp4" },
+            Create("audio", "LifestyleVideo") with
+            {
+                VideoUrl = "/media/demo/video.webm",
+                IsMuted = false
+            }
+        ]);
+        var service = new PlayContentCatalogService([source], new FixedTimeProvider(Now));
+
+        var catalog = await service.GetAsync(CancellationToken.None);
+
+        Assert.Empty(catalog.Items);
+        Assert.Contains(catalog.Issues, issue => issue.ItemId == "missing" && issue.ReasonCode == "missing_video_url");
+        Assert.Contains(catalog.Issues, issue => issue.ItemId == "unsafe" && issue.ReasonCode == "unsafe_video_url");
+        Assert.Contains(catalog.Issues, issue => issue.ItemId == "audio" && issue.ReasonCode == "video_audio_not_supported");
+    }
+
     private static RawPlayContentItem Create(
         string id,
         string type,

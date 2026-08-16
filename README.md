@@ -4,7 +4,7 @@ Plataforma automática de conteúdo para a experiência de pacientes e visitante
 
 ## O que é
 
-O Master Pulse importa pesquisas de satisfação, calcula indicadores e seleciona comentários claramente positivos. O **Master Health Play Player** combina esse conteúdo com mensagens aspiracionais responsáveis, procedimentos, médicos, educação, jornadas e conteúdo institucional em uma experiência visual contínua para televisão.
+O Master Pulse importa pesquisas de satisfação, calcula indicadores e seleciona comentários claramente positivos. O **Master Health Play Player** combina esse conteúdo com vídeos lifestyle, mensagens aspiracionais responsáveis, procedimentos, médicos, educação, jornadas e conteúdo institucional em uma experiência audiovisual contínua para televisão.
 
 **Master Pulse é um nome técnico interno provisório.** Nas telas públicas aparecerá somente a marca Master Health. O nome da planilha será configurável e não ficará gravado na identidade do código.
 
@@ -39,7 +39,7 @@ validação, classificação e normalização por fonte
                        ↓
        catálogo interno de conteúdo público
                        ↓
-            playlist do Play Playe
+            playlist do Play Player
                        ↓
        computador/mini-PC → HDMI → TV
 ```
@@ -67,7 +67,7 @@ Concluído:
 5. validação ponta a ponta do Excel até o banco;
 6. indicadores e `DashboardSnapshot`, incluindo evolução mensal e comentários publicados recentes.
 
-Também concluídos: identidade visual e Gerador Offline, incluindo carrossel contínuo de avaliações; fundação do Player conectado com catálogo extensível, oito tipos de conteúdo, aprovação pública, agenda, endpoint de playlist e primeira sequência editorial Full HD com dados fictícios.
+Também concluídos: identidade visual e Gerador Offline, incluindo carrossel contínuo de avaliações; fundação do Player conectado com catálogo extensível, nove tipos de conteúdo, aprovação pública, agenda, endpoint de playlist e sequência audiovisual Full HD. A V1 de `LifestyleVideo` possui três variantes, três WebM abstratos gerados localmente e controle para manter somente o vídeo ativo reproduzindo.
 
 Próxima etapa: ligar o Player ao `DashboardSnapshotService` e ao Google Sheets, persistir o conteúdo editorial e então implementar sincronização com cache. O Atualizador USB foi repriorizado como contingência.
 
@@ -80,7 +80,7 @@ Consulte o [roadmap completo](docs/ROADMAP.md), a [arquitetura](docs/ARCHITECTUR
 - o nome do profissional pode aparecer no mesmo cartão;
 - comentários bloqueados têm seu texto e o nome de exibição da paciente descartados;
 - todo item editorial exige aprovação explícita para exibição pública;
-- fotos e resultados só poderão vir de fonte autorizada, sem raspagem de sistemas corporativos;
+- fotos, vídeos e resultados só poderão vir de fonte autorizada, sem raspagem de sistemas corporativos;
 - logs e diagnósticos não devem conter conteúdo completo ou dados pessoais;
 - planilhas, bancos e credenciais não podem entrar no GitHub.
 

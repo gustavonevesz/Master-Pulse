@@ -8,6 +8,12 @@ public sealed record RawPlayContentItem
     public string? Eyebrow { get; init; }
     public string? Body { get; init; }
     public string? ImageUrl { get; init; }
+    public string? VideoUrl { get; init; }
+    public string? PosterUrl { get; init; }
+    public string VideoLayout { get; init; } = nameof(PlayVideoLayout.Fullscreen);
+    public string VideoPlaybackMode { get; init; } = nameof(PlayVideoPlaybackMode.Cover);
+    public bool IsMuted { get; init; } = true;
+    public bool Loop { get; init; }
     public string? PersonName { get; init; }
     public string? Specialty { get; init; }
     public string? ProfessionalName { get; init; }

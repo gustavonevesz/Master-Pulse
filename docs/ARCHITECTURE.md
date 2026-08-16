@@ -10,7 +10,7 @@ Validação, classificação e normalização de cada fonte
                          ↓
       Modelo interno e catálogo de conteúdo público
                          ↓
-          Playlist do Master Health Play Playe
+          Playlist do Master Health Play Player
                          ↓
         computador ou mini-PC → HDMI → televisão
 
@@ -39,13 +39,15 @@ Nome e CPF entram no objeto bruto para classificação. CPF permanece transitór
 
 `PlayContentCatalogService` é o limite entre fonte e tela. Ele descarta conteúdo inativo, não aprovado ou fora do período; normaliza textos; rejeita identificadores duplicados, tipos inválidos e URLs de imagem inseguras; e entrega itens ordenados por sequência e prioridade. A playlist nunca consome diretamente um sistema corporativo.
 
-Os tipos internos atuais são `Dream`, `Procedure`, `Doctor`, `Testimonial`, `Educational`, `Journey`, `Institutional` e `Result`. O modelo aceita título, texto curto, imagem, pessoa, especialidade, médico, paciente consentida, notas, etapas, chamada, duração e programação. Campos específicos só são usados pelos tipos que precisam deles.
+Os tipos internos atuais são `Dream`, `LifestyleVideo`, `Procedure`, `Doctor`, `Testimonial`, `Educational`, `Journey`, `Institutional` e `Result`. O modelo aceita título, texto curto, imagem, pessoa, especialidade, médico, paciente consentida, notas, etapas, chamada, duração e programação. Campos específicos só são usados pelos tipos que precisam deles.
+
+`LifestyleVideo` reutiliza todos os campos comuns e adiciona `PlayVideoSettings`: arquivo ou URL, poster opcional, variante visual, modo de preenchimento, mute e loop. A V1 exige mute para autoplay confiável e aceita somente caminho local seguro ou HTTPS. Os três WebM demonstrativos são abstratos e pertencem ao pacote; nenhuma mídia externa é baixada.
 
 ## Formas de exibição
 
 O Offline gera mídia estática e permanece como contingência. Um futuro aplicativo Windows detectará apenas pendrives previamente preparados, gravará o pacote em área temporária, verificará seus hashes e só então ativará a nova versão. A televisão recebe somente arquivos de mídia; a reprodução automática depende do modelo e da configuração.
 
-O Player é a entrega principal. Na fatia atual, ele lê um catálogo JSON fictício pelo servidor, publica uma API de playlist e alterna widgets editoriais em tela cheia. Na evolução conectada, consumirá dados e playlists centralizados, manterá cache da última versão válida e atualizará as telas automaticamente. Ligado por HDMI, o equipamento externo executa o sistema e a televisão atua como monitor.
+O Player é a entrega principal. Na fatia atual, ele lê um catálogo JSON fictício pelo servidor, publica uma API de playlist e alterna widgets editoriais e vídeos em tela cheia. Na evolução conectada, consumirá dados e playlists centralizados, manterá cache da última versão válida e atualizará as telas automaticamente. Ligado por HDMI, o equipamento externo executa o sistema e a televisão atua como monitor.
 
 ```text
 IPlayContentSource[]
@@ -58,6 +60,8 @@ renderizadores por tipo + temporizado
         ↓
 quadro Full HD responsivo ao espaço disponível
 ```
+
+O renderer de vídeo possui variantes Fullscreen, Editorial e Visual. Todos usam `<video>` sem controles, `playsinline` e carregamento inicial de metadados. Na troca de tela, o Player pausa e reinicia vídeos inativos; somente o item atual recebe `play()`. Quando a aba fica oculta, o temporizador e todos os vídeos são pausados. Isso mantém consumo previsível e evita múltiplas reproduções simultâneas.
 
 ## Limite entre computador, pendrive e TV
 
@@ -98,3 +102,5 @@ O DTO visual dos comentários inclui texto, data, nome consentido da paciente, n
 Todo item do Player exige aprovação explícita para exibição pública. O adaptador de depoimentos recebe somente `PublishedCommentDto`, preservando o limite já existente: comentários bloqueados nunca chegam à interface. Dados fictícios de demonstração permanecem claramente identificados no repositório.
 
 Fotos de médicos e resultados não serão coletados por raspagem. Uma integração futura deverá usar API, banco, pasta autorizada, importação controlada ou cadastro administrativo, entregando somente campos destinados à recepção. E-mails, documentos, dados clínicos, informações internas e credenciais permanecem fora do catálogo e do dispositivo.
+
+O mesmo princípio vale para vídeo: arquivo disponível internamente não significa mídia autorizada para televisão. Produções da clínica, bancos licenciados, depoimentos e resultados só poderão entrar por uma fonte que registre aprovação pública explícita.

@@ -1,5 +1,20 @@
 [
   {
+    "id": "lifestyle-light-and-possibilities",
+    "type": "LifestyleVideo",
+    "title": "Existem desejos que merecem ser entendidos.",
+    "videoUrl": "/media/demo/lifestyle-light.webm",
+    "videoLayout": "Fullscreen",
+    "videoPlaybackMode": "Cover",
+    "isMuted": true,
+    "loop": true,
+    "isActive": true,
+    "isApprovedForPublicDisplay": true,
+    "sequence": 5,
+    "priority": 10,
+    "durationSeconds": 10
+  },
+  {
     "id": "dream-first-conversation",
     "type": "Dream",
     "eyebrow": "POSSIBILIDADES",
@@ -39,6 +54,23 @@
     "sequence": 30,
     "priority": 5,
     "durationSeconds": 14
+  },
+  {
+    "id": "lifestyle-breeze-and-care",
+    "type": "LifestyleVideo",
+    "eyebrow": "ESCOLHAS PESSOAIS",
+    "title": "Sentir-se bem com suas escolhas também faz parte do cuidado.",
+    "body": "Tempo, informação e orientação para entender suas possibilidades.",
+    "videoUrl": "/media/demo/lifestyle-breeze.webm",
+    "videoLayout": "Editorial",
+    "videoPlaybackMode": "Cover",
+    "isMuted": true,
+    "loop": true,
+    "isActive": true,
+    "isApprovedForPublicDisplay": true,
+    "sequence": 35,
+    "priority": 5,
+    "durationSeconds": 12
   },
   {
     "id": "testimonial-example-01",
@@ -100,6 +132,20 @@
     "sequence": 70,
     "priority": 5,
     "durationSeconds": 14
+  },
+  {
+    "id": "lifestyle-horizon-visual-break",
+    "type": "LifestyleVideo",
+    "videoUrl": "/media/demo/lifestyle-horizon.webm",
+    "videoLayout": "Visual",
+    "videoPlaybackMode": "Cover",
+    "isMuted": true,
+    "loop": true,
+    "isActive": true,
+    "isApprovedForPublicDisplay": true,
+    "sequence": 75,
+    "priority": 5,
+    "durationSeconds": 9
   },
   {
     "id": "dream-personal-choice",

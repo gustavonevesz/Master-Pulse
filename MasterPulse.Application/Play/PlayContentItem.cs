@@ -3,7 +3,7 @@ namespace MasterPulse.Application.Play;
 public sealed record PlayContentItem(
     string Id,
     PlayContentType Type,
-    string Title,
+    string? Title,
     string? Eyebrow,
     string? Body,
     string? ImageUrl,
@@ -17,4 +17,5 @@ public sealed record PlayContentItem(
     string? CallToAction,
     int Sequence,
     int Priority,
-    int DurationSeconds);
+    int DurationSeconds,
+    PlayVideoSettings? Video);

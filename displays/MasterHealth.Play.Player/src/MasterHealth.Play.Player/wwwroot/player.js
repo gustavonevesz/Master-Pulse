@@ -28,11 +28,43 @@ function addFooter(slide) {
   slide.append(footer);
 }
 
-function addCommonCopy(container, item) {
-  container.append(element("p", "eyebrow", item.eyebrow || item.type.toUpperCase()));
-  container.append(element("h1", "", item.title));
+function addCommonCopy(container, item, showTypeFallback = true) {
+  const eyebrow = item.eyebrow || (showTypeFallback ? item.type.toUpperCase() : null);
+  if (eyebrow) container.append(element("p", "eyebrow", eyebrow));
+  if (item.title) container.append(element("h1", "", item.title));
   if (item.body) container.append(element("p", "body-copy", item.body));
   if (item.callToAction) container.append(element("p", "call-to-action", item.callToAction));
+}
+
+function renderLifestyleVideo(slide, content, item) {
+  const layout = item.video.layout.toLowerCase();
+  const playbackMode = item.video.playbackMode.toLowerCase();
+  slide.classList.add(`video-layout-${layout}`, `video-playback-${playbackMode}`);
+
+  const frame = element("div", "video-frame");
+  const video = element("video", "lifestyle-video");
+  video.src = item.video.sourceUrl;
+  video.preload = "metadata";
+  video.muted = item.video.isMuted;
+  video.defaultMuted = item.video.isMuted;
+  video.loop = item.video.loop;
+  video.playsInline = true;
+  video.controls = false;
+  video.disablePictureInPicture = true;
+  video.setAttribute("playsinline", "");
+  video.setAttribute("muted", "");
+  video.setAttribute("controlsList", "nodownload noplaybackrate noremoteplayback");
+  video.setAttribute("disableRemotePlayback", "");
+  video.setAttribute("aria-hidden", "true");
+  if (item.video.posterUrl) video.poster = item.video.posterUrl;
+  video.addEventListener("error", () => slide.classList.add("video-unavailable"));
+  frame.append(video);
+  slide.append(frame);
+
+  if (layout !== "visual" && (item.eyebrow || item.title || item.body || item.callToAction)) {
+    content.classList.add("video-copy");
+    addCommonCopy(content, item, false);
+  }
 }
 
 function renderVisualPanel(item) {
@@ -93,7 +125,9 @@ function renderSlide(item) {
   addBrand(slide);
   addFooter(slide);
 
-  if (item.type === "Testimonial") {
+  if (item.type === "LifestyleVideo") {
+    renderLifestyleVideo(slide, content, item);
+  } else if (item.type === "Testimonial") {
     renderTestimonial(content, item);
   } else if (item.type === "Journey") {
     renderJourney(content, item);
@@ -114,9 +148,31 @@ function show(index) {
   clearTimeout(timer);
   currentIndex = (index + slides.length) % slides.length;
   slides.forEach((slide, position) => slide.classList.toggle("active", position === currentIndex));
+  synchronizeVideoPlayback();
   const item = slideItems[currentIndex];
   status.textContent = `${currentIndex + 1} / ${slides.length} • ${item.type}`;
   timer = setTimeout(() => show(currentIndex + 1), item.durationSeconds * 1000);
+}
+
+function synchronizeVideoPlayback() {
+  slides.forEach((slide, position) => {
+    const video = slide.querySelector("video");
+    if (!video) return;
+
+    if (position !== currentIndex) {
+      video.pause();
+      if (video.readyState > 0) video.currentTime = 0;
+      return;
+    }
+
+    slide.classList.remove("video-unavailable");
+    if (video.readyState > 0) video.currentTime = 0;
+    video.play().catch(() => slide.classList.add("video-unavailable"));
+  });
+}
+
+function pauseEveryVideo() {
+  slides.forEach(slide => slide.querySelector("video")?.pause());
 }
 
 function fitStage() {
@@ -150,6 +206,14 @@ document.addEventListener("keydown", event => {
   if (event.key === "ArrowRight") show(currentIndex + 1);
   if (event.key === "ArrowLeft") show(currentIndex - 1);
   if (event.key.toLowerCase() === "f") document.documentElement.requestFullscreen();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    clearTimeout(timer);
+    pauseEveryVideo();
+  } else {
+    show(currentIndex);
+  }
 });
 
 fitStage();

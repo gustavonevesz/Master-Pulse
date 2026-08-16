@@ -45,7 +45,7 @@ public sealed class PlayContentCatalogService(
                 }
 
                 var title = Clean(raw.Title);
-                if (title is null)
+                if (title is null && type != PlayContentType.LifestyleVideo)
                 {
                     issues.Add(new PlayContentIssue(id, "missing_title"));
                     continue;
@@ -58,7 +58,7 @@ public sealed class PlayContentCatalogService(
                 }
 
                 var imageUrl = Clean(raw.ImageUrl);
-                if (imageUrl is not null && !IsSafeImageUrl(imageUrl))
+                if (imageUrl is not null && !IsSafeMediaUrl(imageUrl))
                 {
                     issues.Add(new PlayContentIssue(id, "unsafe_image_url"));
                     continue;
@@ -68,6 +68,10 @@ public sealed class PlayContentCatalogService(
                 var personName = Clean(raw.PersonName);
                 var professionalName = Clean(raw.ProfessionalName);
                 var steps = raw.Steps.Select(Clean).Where(step => step is not null).Cast<string>().ToArray();
+                var video = BuildVideoSettings(raw, id, type, issues);
+                if (type == PlayContentType.LifestyleVideo && video is null)
+                    continue;
+
                 if (!HasRequiredContent(type, body, personName, professionalName, steps))
                 {
                     issues.Add(new PlayContentIssue(id, "missing_required_content"));
@@ -92,7 +96,8 @@ public sealed class PlayContentCatalogService(
                     Clean(raw.CallToAction),
                     raw.Sequence,
                     raw.Priority,
-                    raw.DurationSeconds));
+                    raw.DurationSeconds,
+                    video));
             }
         }
 
@@ -125,7 +130,57 @@ public sealed class PlayContentCatalogService(
         return string.Join(' ', value.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
     }
 
-    private static bool IsSafeImageUrl(string value)
+    private static PlayVideoSettings? BuildVideoSettings(
+        RawPlayContentItem raw,
+        string id,
+        PlayContentType type,
+        ICollection<PlayContentIssue> issues)
+    {
+        if (type != PlayContentType.LifestyleVideo)
+            return null;
+
+        var sourceUrl = Clean(raw.VideoUrl);
+        if (sourceUrl is null)
+        {
+            issues.Add(new PlayContentIssue(id, "missing_video_url"));
+            return null;
+        }
+
+        if (!IsSafeMediaUrl(sourceUrl))
+        {
+            issues.Add(new PlayContentIssue(id, "unsafe_video_url"));
+            return null;
+        }
+
+        var posterUrl = Clean(raw.PosterUrl);
+        if (posterUrl is not null && !IsSafeMediaUrl(posterUrl))
+        {
+            issues.Add(new PlayContentIssue(id, "unsafe_poster_url"));
+            return null;
+        }
+
+        if (!Enum.TryParse<PlayVideoLayout>(Clean(raw.VideoLayout), true, out var layout))
+        {
+            issues.Add(new PlayContentIssue(id, "unknown_video_layout"));
+            return null;
+        }
+
+        if (!Enum.TryParse<PlayVideoPlaybackMode>(Clean(raw.VideoPlaybackMode), true, out var playbackMode))
+        {
+            issues.Add(new PlayContentIssue(id, "unknown_video_playback_mode"));
+            return null;
+        }
+
+        if (!raw.IsMuted)
+        {
+            issues.Add(new PlayContentIssue(id, "video_audio_not_supported"));
+            return null;
+        }
+
+        return new PlayVideoSettings(sourceUrl, posterUrl, layout, playbackMode, raw.IsMuted, raw.Loop);
+    }
+
+    private static bool IsSafeMediaUrl(string value)
     {
         if (value.Contains("..", StringComparison.Ordinal) ||
             value.Contains('\\') ||
